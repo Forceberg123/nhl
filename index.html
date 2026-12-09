@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suomalaiset NHL:ssä 2026–2027</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-panel: #1e293b;
+            --border: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        header { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+        .title-area h1 { font-size: 1.25rem; font-weight: 700; }
+        .title-area span { font-size: 0.8rem; color: var(--text-muted); }
+        
+        .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .btn-group { display: flex; background: var(--bg-dark); border-radius: 6px; padding: 3px; border: 1px solid var(--border); }
+        button { background: transparent; border: none; color: var(--text-muted); padding: 6px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border-radius: 4px; transition: 0.15s; }
+        button:hover { color: var(--text-main); }
+        button.active { background: var(--accent); color: #0f172a; }
+
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+        .chart-section { flex: 1; padding: 20px; position: relative; min-width: 0; }
+        
+        .sidebar { width: 340px; background: var(--bg-panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar-header { padding: 14px; border-bottom: 1px solid var(--border); }
+        .search-box { width: 100%; padding: 8px 12px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.9rem; }
+        .player-list { flex: 1; overflow-y: auto; padding: 8px; }
+        
+        .player-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 6px; cursor: pointer; transition: 0.1s; font-size: 0.88rem; }
+        .player-item:hover { background: rgba(255,255,255,0.06); }
+        .player-left { display: flex; align-items: center; gap: 8px; overflow: hidden; }
+        .color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .player-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+        .team-tag { font-size: 0.75rem; color: var(--text-muted); }
+        .player-stats { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); margin-left: 8px; }
+
+        @media (max-width: 850px) {
+            body { height: auto; overflow: auto; }
+            .main-container { flex-direction: column; }
+            .chart-section { height: 420px; }
+            .sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border); max-height: 450px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="title-area">
+        <h1>Suomalaiset NHL:ssä 2026–2027</h1>
+        <span id="updated-label">Ladataan tilastoja...</span>
+    </div>
+    <div class="controls">
+        <div class="btn-group" id="xaxis-group">
+            <button class="active" data-val="date">Kalenteripäivät</button>
+            <button data-val="games">Pelatut ottelut</button>
+        </div>
+        <div class="btn-group" id="stat-group">
+            <button class="active" data-val="points">Tehopisteet (P)</button>
+            <button data-val="goals">Maalit (M)</button>
+            <button data-val="assists">Syötöt (S)</button>
+        </div>
+        <div class="btn-group">
+            <button id="btn-top5">Top 5</button>
+            <button id="btn-top10">Top 10</button>
+            <button id="btn-clear">Tyhjennä</button>
+        </div>
+    </div>
+</header>
+
+<div class="main-container">
+    <div class="chart-section">
+        <canvas id="nhlChart"></canvas>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <input type="text" id="search" class="search-box" placeholder="Hae pelaajaa tai joukkuetta...">
+        </div>
+        <div class="player-list" id="player-list"></div>
+    </aside>
+</div>
+
+<script>
+let rawData = null;
+let selectedIds = new Set();
+let hoveredId = null;
+let xAxisMode = 'date'; // 'date' | 'games'
+let statMode = 'points'; // 'points' | 'goals' | 'assists'
+let chart = null;
+
+async function init() {
+    try {
+        const res = await fetch('nhl_finns.json?t=' + Date.now());
+        rawData = await res.json();
+        
+        const dt = new Date(rawData.updatedAt);
+        document.getElementById('updated-label').textContent = 
+            `Päivitetty: ${dt.toLocaleDateString('fi-FI')} klo ${dt.toLocaleTimeString('fi-FI', {hour: '2-digit', minute:'2-digit'})}`;
+
+        // Valitaan oletuksena Top 10
+        rawData.players.slice(0, 10).forEach(p => selectedIds.add(p.id));
+        
+        renderSidebar();
+        renderChart();
+    } catch (e) {
+        document.getElementById('updated-label').textContent = "Virhe datan latauksessa (ajathan ensin Python-skriptin).";
+    }
+}
+
+function renderSidebar(filterText = '') {
+    const list = document.getElementById('player-list');
+    list.innerHTML = '';
+    const q = filterText.toLowerCase();
+
+    rawData.players.forEach((p, idx) => {
+        if (q && !p.name.toLowerCase().includes(q) && !p.team.toLowerCase().includes(q)) return;
+
+        const item = document.createElement('div');
+        item.className = 'player-item';
+        const checked = selectedIds.has(p.id) ? 'checked' : '';
+        
+        item.innerHTML = `
+            <div class="player-left">
+                <input type="checkbox" ${checked}>
+                <span class="color-dot" style="background:${p.color}"></span>
+                <span class="player-name">${idx + 1}. ${p.name}</span>
+                <span class="team-tag">${p.team}</span>
+            </div>
+            <div class="player-stats">${p.goals}+${p.assists}=${p.points}</div>
+        `;
+
+        item.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'INPUT') {
+                const cb = item.querySelector('input');
+                cb.checked = !cb.checked;
+            }
+            if (selectedIds.has(p.id)) selectedIds.delete(p.id);
+            else selectedIds.add(p.id);
+            renderChart();
+        });
+
+        item.addEventListener('mouseenter', () => {
+            hoveredId = p.id;
+            updateHighlight();
+        });
+        item.addEventListener('mouseleave', () => {
+            hoveredId = null;
+            updateHighlight();
+        });
+
+        list.appendChild(item);
+    });
+}
+
+function buildDatasets() {
+    const statKey = statMode === 'points' ? 'cumP' : (statMode === 'goals' ? 'cumG' : 'cumA');
+    const selectedPlayers = rawData.players.filter(p => selectedIds.has(p.id));
+
+    return selectedPlayers.map(p => {
+        let dataPoints = [];
+
+        if (xAxisMode === 'games') {
+            dataPoints = [{ x: 0, y: 0, meta: null }];
+            p.games.forEach(g => {
+                dataPoints.push({ x: g.gameNum, y: g[statKey], meta: g });
+            });
+        } else {
+            // Kalenteripäivät: porrasmainen eteneminen
+            const gameMap = new Map(p.games.map(g => [g.date, g]));
+            let currentVal = 0;
+            rawData.dates.forEach(d => {
+                if (gameMap.has(d)) {
+                    const g = gameMap.get(d);
+                    currentVal = g[statKey];
+                    dataPoints.push({ x: d, y: currentVal, meta: g });
+                } else if (d >= p.games[0].date) {
+                    dataPoints.push({ x: d, y: currentVal, meta: null });
+                }
+            });
+        }
+
+        return {
+            playerId: p.id,
+            label: `${p.name} (${p.team})`,
+            data: dataPoints,
+            borderColor: p.color,
+            backgroundColor: p.color,
+            borderWidth: 2.5,
+            pointRadius: (ctx) => (ctx.raw && ctx.raw.meta ? 2.5 : 0),
+            pointHoverRadius: 6,
+            stepped: xAxisMode === 'date' ? 'before' : false,
+            tension: 0
+        };
+    });
+}
+
+function updateHighlight() {
+    if (!chart) return;
+    chart.data.datasets.forEach(ds => {
+        if (!hoveredId) {
+            ds.borderWidth = 2.5;
+            ds.borderColor = ds.backgroundColor;
+        } else if (ds.playerId === hoveredId) {
+            ds.borderWidth = 4.5;
+            ds.borderColor = ds.backgroundColor;
+        } else {
+            ds.borderWidth = 1.5;
+            ds.borderColor = ds.backgroundColor + '33'; // himmennys
+        }
+    });
+    chart.update('none');
+}
+
+function renderChart() {
+    const ctx = document.getElementById('nhlChart').getContext('2d');
+    const datasets = buildDatasets();
+
+    if (chart) chart.destroy();
+
+    chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: xAxisMode === 'date' ? rawData.dates : undefined,
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'nearest', intersect: true },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1e293b',
+                    titleColor: '#f8fafc',
+                    bodyColor: '#cbd5e1',
+                    borderColor: '#475569',
+                    borderWidth: 1,
+                    callbacks: {
+                        title: (items) => items[0].dataset.label,
+                        label: (item) => {
+                            const m = item.raw.meta;
+                            if (!m) return `Kauden saldo: ${item.raw.y}`;
+                            return [
+                                `Päivämäärä: ${m.date} (Ottelu #${m.gameNum} vs. ${m.opp})`,
+                                `Ottelun tehot: ${m.g}+${m.a}=${m.p}`,
+                                `Kauden saldo: ${m.cumG}+${m.cumA}=${m.cumP}`
+                            ];
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    type: xAxisMode === 'games' ? 'linear' : 'category',
+                    title: { display: true, text: xAxisMode === 'games' ? 'Pelatut ottelut' : 'Päivämäärä', color: '#94a3b8' },
+                    ticks: { color: '#94a3b8', maxTicksLimit: 12 },
+                    grid: { color: '#1e293b' }
+                },
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Kertymä', color: '#94a3b8' },
+                    ticks: { color: '#94a3b8', precision: 0 },
+                    grid: { color: '#334155' }
+                }
+            }
+        }
+    });
+}
+
+// Painikkeiden tapahtumankuuntelijat
+document.querySelectorAll('#xaxis-group button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('#xaxis-group button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        xAxisMode = btn.dataset.val;
+        renderChart();
+    });
+});
+
+document.querySelectorAll('#stat-group button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('#stat-group button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        statMode = btn.dataset.val;
+        renderChart();
+    });
+});
+
+document.getElementById('btn-top5').addEventListener('click', () => {
+    selectedIds = new Set(rawData.players.slice(0, 5).map(p => p.id));
+    renderSidebar(document.getElementById('search').value);
+    renderChart();
+});
+
+document.getElementById('btn-top10').addEventListener('click', () => {
+    selectedIds = new Set(rawData.players.slice(0, 10).map(p => p.id));
+    renderSidebar(document.getElementById('search').value);
+    renderChart();
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+    selectedIds.clear();
+    renderSidebar(document.getElementById('search').value);
+    renderChart();
+});
+
+document.getElementById('search').addEventListener('input', (e) => {
+    renderSidebar(e.target.value);
+});
+
+init();
+</script>
+</body>
+</html>
