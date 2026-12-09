@@ -17,37 +17,48 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: var(--bg-dark); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
         
-        header { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-        .title-area h1 { font-size: 1.25rem; font-weight: 700; }
-        .title-area span { font-size: 0.8rem; color: var(--text-muted); }
+        header { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+        .title-area h1 { font-size: 1.2rem; font-weight: 700; }
+        .title-area span { font-size: 0.78rem; color: var(--text-muted); }
         
-        .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
         .btn-group { display: flex; background: var(--bg-dark); border-radius: 6px; padding: 3px; border: 1px solid var(--border); }
-        button { background: transparent; border: none; color: var(--text-muted); padding: 6px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border-radius: 4px; transition: 0.15s; }
+        button { background: transparent; border: none; color: var(--text-muted); padding: 6px 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border-radius: 4px; transition: 0.15s; white-space: nowrap; }
         button:hover { color: var(--text-main); }
         button.active { background: var(--accent); color: #0f172a; }
 
         .main-container { display: flex; flex: 1; overflow: hidden; }
-        .chart-section { flex: 1; padding: 20px; position: relative; min-width: 0; }
+        .chart-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .chart-section { flex: 1; padding: 16px; position: relative; min-width: 0; }
         
+        /* Mobiilin pikakorostuspalkki valituille pelaajille */
+        .active-chips { display: none; gap: 6px; padding: 8px 12px; overflow-x: auto; background: var(--bg-panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; }
+        .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--bg-dark); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+        .chip.highlighted { border-color: var(--accent); background: rgba(56, 189, 248, 0.15); }
+
         .sidebar { width: 340px; background: var(--bg-panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
-        .sidebar-header { padding: 14px; border-bottom: 1px solid var(--border); }
+        .sidebar-header { padding: 12px; border-bottom: 1px solid var(--border); }
         .search-box { width: 100%; padding: 8px 12px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.9rem; }
-        .player-list { flex: 1; overflow-y: auto; padding: 8px; }
+        .player-list { flex: 1; overflow-y: auto; padding: 6px; }
         
-        .player-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 6px; cursor: pointer; transition: 0.1s; font-size: 0.88rem; }
-        .player-item:hover { background: rgba(255,255,255,0.06); }
+        .player-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px; border-radius: 6px; cursor: pointer; transition: 0.1s; font-size: 0.88rem; }
+        .player-item:hover, .player-item.highlighted { background: rgba(255,255,255,0.08); }
         .player-left { display: flex; align-items: center; gap: 8px; overflow: hidden; }
-        .color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .color-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
         .player-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
         .team-tag { font-size: 0.75rem; color: var(--text-muted); }
         .player-stats { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); margin-left: 8px; }
 
         @media (max-width: 850px) {
-            body { height: auto; overflow: auto; }
-            .main-container { flex-direction: column; }
-            .chart-section { height: 420px; }
-            .sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border); max-height: 450px; }
+            body { height: auto; overflow-y: auto; }
+            header { padding: 10px 14px; }
+            .title-area h1 { font-size: 1.05rem; }
+            .controls { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+            .main-container { flex-direction: column; overflow: visible; }
+            .chart-section { height: 54vh; min-height: 320px; padding: 10px 8px 6px 4px; }
+            .active-chips { display: flex; }
+            .sidebar { width: 100%; border-left: none; border-top: none; max-height: none; }
+            .player-list { max-height: 420px; }
         }
     </style>
 </head>
@@ -61,12 +72,12 @@
     <div class="controls">
         <div class="btn-group" id="xaxis-group">
             <button class="active" data-val="date">Kalenteripäivät</button>
-            <button data-val="games">Pelatut ottelut</button>
+            <button data-val="games">Ottelut</button>
         </div>
         <div class="btn-group" id="stat-group">
-            <button class="active" data-val="points">Tehopisteet (P)</button>
-            <button data-val="goals">Maalit (M)</button>
-            <button data-val="assists">Syötöt (S)</button>
+            <button class="active" data-val="points">Pisteet</button>
+            <button data-val="goals">Maalit</button>
+            <button data-val="assists">Syötöt</button>
         </div>
         <div class="btn-group">
             <button id="btn-top5">Top 5</button>
@@ -77,8 +88,11 @@
 </header>
 
 <div class="main-container">
-    <div class="chart-section">
-        <canvas id="nhlChart"></canvas>
+    <div class="chart-wrapper">
+        <div class="chart-section">
+            <canvas id="nhlChart"></canvas>
+        </div>
+        <div class="active-chips" id="active-chips"></div>
     </div>
     <aside class="sidebar">
         <div class="sidebar-header">
@@ -91,10 +105,12 @@
 <script>
 let rawData = null;
 let selectedIds = new Set();
-let hoveredId = null;
-let xAxisMode = 'date'; // 'date' | 'games'
-let statMode = 'points'; // 'points' | 'goals' | 'assists'
+let highlightedId = null;
+let xAxisMode = 'date';
+let statMode = 'points';
 let chart = null;
+
+const isMobile = () => window.innerWidth <= 850;
 
 async function init() {
     try {
@@ -105,14 +121,40 @@ async function init() {
         document.getElementById('updated-label').textContent = 
             `Päivitetty: ${dt.toLocaleDateString('fi-FI')} klo ${dt.toLocaleTimeString('fi-FI', {hour: '2-digit', minute:'2-digit'})}`;
 
-        // Valitaan oletuksena Top 10
-        rawData.players.slice(0, 10).forEach(p => selectedIds.add(p.id));
+        // Mobiilissa oletuksena Top 5 selkeyden vuoksi, työpöydällä Top 10
+        const defaultCount = isMobile() ? 5 : 10;
+        rawData.players.slice(0, defaultCount).forEach(p => selectedIds.add(p.id));
         
-        renderSidebar();
-        renderChart();
+        refreshAll();
     } catch (e) {
-        document.getElementById('updated-label').textContent = "Virhe datan latauksessa (ajathan ensin Python-skriptin).";
+        document.getElementById('updated-label').textContent = "Virhe datan latauksessa.";
     }
+}
+
+function refreshAll() {
+    renderChips();
+    renderSidebar(document.getElementById('search').value);
+    renderChart();
+}
+
+function renderChips() {
+    const container = document.getElementById('active-chips');
+    container.innerHTML = '';
+    const selectedPlayers = rawData.players.filter(p => selectedIds.has(p.id));
+
+    selectedPlayers.forEach(p => {
+        const chip = document.createElement('div');
+        chip.className = 'chip' + (highlightedId === p.id ? ' highlighted' : '');
+        const lastName = p.name.split(' ').slice(1).join(' ') || p.name;
+        chip.innerHTML = `<span class="color-dot" style="background:${p.color}"></span>${lastName} (${p.points})`;
+        
+        chip.addEventListener('click', () => {
+            highlightedId = (highlightedId === p.id) ? null : p.id;
+            renderChips();
+            updateHighlight();
+        });
+        container.appendChild(chip);
+    });
 }
 
 function renderSidebar(filterText = '') {
@@ -124,7 +166,7 @@ function renderSidebar(filterText = '') {
         if (q && !p.name.toLowerCase().includes(q) && !p.team.toLowerCase().includes(q)) return;
 
         const item = document.createElement('div');
-        item.className = 'player-item';
+        item.className = 'player-item' + (highlightedId === p.id ? ' highlighted' : '');
         const checked = selectedIds.has(p.id) ? 'checked' : '';
         
         item.innerHTML = `
@@ -142,19 +184,26 @@ function renderSidebar(filterText = '') {
                 const cb = item.querySelector('input');
                 cb.checked = !cb.checked;
             }
-            if (selectedIds.has(p.id)) selectedIds.delete(p.id);
-            else selectedIds.add(p.id);
-            renderChart();
+            if (selectedIds.has(p.id)) {
+                selectedIds.delete(p.id);
+                if (highlightedId === p.id) highlightedId = null;
+            } else {
+                selectedIds.add(p.id);
+                if (isMobile()) highlightedId = p.id; // Mobiilissa uusi valinta korostuu heti
+            }
+            refreshAll();
         });
 
-        item.addEventListener('mouseenter', () => {
-            hoveredId = p.id;
-            updateHighlight();
-        });
-        item.addEventListener('mouseleave', () => {
-            hoveredId = null;
-            updateHighlight();
-        });
+        if (!isMobile()) {
+            item.addEventListener('mouseenter', () => {
+                highlightedId = p.id;
+                updateHighlight();
+            });
+            item.addEventListener('mouseleave', () => {
+                highlightedId = null;
+                updateHighlight();
+            });
+        }
 
         list.appendChild(item);
     });
@@ -163,6 +212,7 @@ function renderSidebar(filterText = '') {
 function buildDatasets() {
     const statKey = statMode === 'points' ? 'cumP' : (statMode === 'goals' ? 'cumG' : 'cumA');
     const selectedPlayers = rawData.players.filter(p => selectedIds.has(p.id));
+    const mobile = isMobile();
 
     return selectedPlayers.map(p => {
         let dataPoints = [];
@@ -173,7 +223,6 @@ function buildDatasets() {
                 dataPoints.push({ x: g.gameNum, y: g[statKey], meta: g });
             });
         } else {
-            // Kalenteripäivät: porrasmainen eteneminen
             const gameMap = new Map(p.games.map(g => [g.date, g]));
             let currentVal = 0;
             rawData.dates.forEach(d => {
@@ -187,14 +236,21 @@ function buildDatasets() {
             });
         }
 
+        const isHighlighted = highlightedId === p.id;
+        const isDimmed = highlightedId && !isHighlighted;
+
         return {
             playerId: p.id,
             label: `${p.name} (${p.team})`,
             data: dataPoints,
-            borderColor: p.color,
+            borderColor: isDimmed ? p.color + '2A' : p.color,
             backgroundColor: p.color,
-            borderWidth: 2.5,
-            pointRadius: (ctx) => (ctx.raw && ctx.raw.meta ? 2.5 : 0),
+            borderWidth: isHighlighted ? 4 : (mobile ? 2 : 2.5),
+            pointRadius: (ctx) => {
+                if (!ctx.raw || !ctx.raw.meta) return 0;
+                if (isHighlighted) return 3.5;
+                return mobile ? 0 : 2;
+            },
             pointHoverRadius: 6,
             stepped: xAxisMode === 'date' ? 'before' : false,
             tension: 0
@@ -204,17 +260,12 @@ function buildDatasets() {
 
 function updateHighlight() {
     if (!chart) return;
+    const mobile = isMobile();
     chart.data.datasets.forEach(ds => {
-        if (!hoveredId) {
-            ds.borderWidth = 2.5;
-            ds.borderColor = ds.backgroundColor;
-        } else if (ds.playerId === hoveredId) {
-            ds.borderWidth = 4.5;
-            ds.borderColor = ds.backgroundColor;
-        } else {
-            ds.borderWidth = 1.5;
-            ds.borderColor = ds.backgroundColor + '33'; // himmennys
-        }
+        const isHighlighted = highlightedId === ds.playerId;
+        const isDimmed = highlightedId && !isHighlighted;
+        ds.borderWidth = isHighlighted ? 4 : (mobile ? 2 : 2.5);
+        ds.borderColor = isDimmed ? ds.backgroundColor + '2A' : ds.backgroundColor;
     });
     chart.update('none');
 }
@@ -222,6 +273,7 @@ function updateHighlight() {
 function renderChart() {
     const ctx = document.getElementById('nhlChart').getContext('2d');
     const datasets = buildDatasets();
+    const mobile = isMobile();
 
     if (chart) chart.destroy();
 
@@ -234,7 +286,20 @@ function renderChart() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            interaction: { mode: 'nearest', intersect: true },
+            interaction: { mode: 'nearest', intersect: false },
+            onClick: (e, elements) => {
+                if (elements.length > 0) {
+                    const dsIndex = elements[0].datasetIndex;
+                    const clickedId = chart.data.datasets[dsIndex].playerId;
+                    highlightedId = (highlightedId === clickedId) ? null : clickedId;
+                    renderChips();
+                    updateHighlight();
+                } else if (highlightedId) {
+                    highlightedId = null;
+                    renderChips();
+                    updateHighlight();
+                }
+            },
             plugins: {
                 legend: { display: false },
                 tooltip: {
@@ -249,9 +314,8 @@ function renderChart() {
                             const m = item.raw.meta;
                             if (!m) return `Kauden saldo: ${item.raw.y}`;
                             return [
-                                `Päivämäärä: ${m.date} (Ottelu #${m.gameNum} vs. ${m.opp})`,
-                                `Ottelun tehot: ${m.g}+${m.a}=${m.p}`,
-                                `Kauden saldo: ${m.cumG}+${m.cumA}=${m.cumP}`
+                                `${m.date} (#${m.gameNum} vs. ${m.opp})`,
+                                `Peli: ${m.g}+${m.a}=${m.p} | Yht: ${m.cumG}+${m.cumA}=${m.cumP}`
                             ];
                         }
                     }
@@ -260,14 +324,14 @@ function renderChart() {
             scales: {
                 x: {
                     type: xAxisMode === 'games' ? 'linear' : 'category',
-                    title: { display: true, text: xAxisMode === 'games' ? 'Pelatut ottelut' : 'Päivämäärä', color: '#94a3b8' },
-                    ticks: { color: '#94a3b8', maxTicksLimit: 12 },
+                    title: { display: !mobile, text: xAxisMode === 'games' ? 'Pelatut ottelut' : 'Päivämäärä', color: '#94a3b8' },
+                    ticks: { color: '#94a3b8', maxTicksLimit: mobile ? 5 : 12, font: { size: mobile ? 10 : 12 } },
                     grid: { color: '#1e293b' }
                 },
                 y: {
                     beginAtZero: true,
-                    title: { display: true, text: 'Kertymä', color: '#94a3b8' },
-                    ticks: { color: '#94a3b8', precision: 0 },
+                    title: { display: !mobile, text: 'Kertymä', color: '#94a3b8' },
+                    ticks: { color: '#94a3b8', precision: 0, font: { size: mobile ? 10 : 12 } },
                     grid: { color: '#334155' }
                 }
             }
@@ -275,7 +339,6 @@ function renderChart() {
     });
 }
 
-// Painikkeiden tapahtumankuuntelijat
 document.querySelectorAll('#xaxis-group button').forEach(btn => {
     btn.addEventListener('click', () => {
         document.querySelectorAll('#xaxis-group button').forEach(b => b.classList.remove('active'));
@@ -295,21 +358,21 @@ document.querySelectorAll('#stat-group button').forEach(btn => {
 });
 
 document.getElementById('btn-top5').addEventListener('click', () => {
+    highlightedId = null;
     selectedIds = new Set(rawData.players.slice(0, 5).map(p => p.id));
-    renderSidebar(document.getElementById('search').value);
-    renderChart();
+    refreshAll();
 });
 
 document.getElementById('btn-top10').addEventListener('click', () => {
+    highlightedId = null;
     selectedIds = new Set(rawData.players.slice(0, 10).map(p => p.id));
-    renderSidebar(document.getElementById('search').value);
-    renderChart();
+    refreshAll();
 });
 
 document.getElementById('btn-clear').addEventListener('click', () => {
+    highlightedId = null;
     selectedIds.clear();
-    renderSidebar(document.getElementById('search').value);
-    renderChart();
+    refreshAll();
 });
 
 document.getElementById('search').addEventListener('input', (e) => {
