@@ -28,6 +28,13 @@
         button.active { background: var(--accent); color: #0f172a; }
         button.copied { background: #10b981; color: #0f172a; }
 
+        .last-night-bar { display: flex; align-items: center; gap: 8px; padding: 7px 14px; overflow-x: auto; background: rgba(15, 23, 42, 0.75); border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; }
+        .last-night-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0; }
+        .night-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--bg-panel); border: 1px solid var(--border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: 0.12s; }
+        .night-pill:hover { border-color: #64748b; }
+        .night-pill.highlighted { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); color: #fff; }
+        .night-stat { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; }
+
         .main-container { display: flex; flex: 1; overflow: hidden; }
         .chart-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; }
         .chart-section { flex: 1; padding: 16px; position: relative; min-width: 0; }
@@ -56,8 +63,9 @@
             header { padding: 10px 14px; }
             .title-area h1 { font-size: 1.05rem; }
             .controls { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+            .last-night-bar { padding: 6px 12px; }
             .main-container { flex-direction: column; overflow: visible; }
-            .chart-section { height: 54vh; min-height: 320px; padding: 10px 8px 6px 4px; }
+            .chart-section { height: 52vh; min-height: 300px; padding: 10px 8px 6px 4px; }
             .active-chips { display: flex; }
             .sidebar { width: 100%; border-left: none; border-top: none; max-height: none; }
             .player-list { max-height: 420px; }
@@ -92,6 +100,10 @@
         </div>
     </div>
 </header>
+
+<div class="last-night-bar" id="last-night-bar">
+    <span class="last-night-label" id="last-night-label">Viime kierros</span>
+</div>
 
 <div class="main-container">
     <div class="chart-wrapper">
@@ -149,6 +161,103 @@ function getSortedPlayers() {
             if (bG !== aG) return bG - aG;
         }
         return aGp - bGp;
+    });
+}
+
+function getLatestNightPerformers() {
+    if (!rawData || !Array.isArray(rawData.players)) return { date: null, entries: [] };
+
+    let latestDate = null;
+    rawData.players.forEach(p => {
+        if (!Array.isArray(p.games)) return;
+        p.games.forEach(g => {
+            if (g && g.date && (!latestDate || String(g.date) > String(latestDate))) {
+                latestDate = String(g.date);
+            }
+        });
+    });
+
+    if (!latestDate) return { date: null, entries: [] };
+
+    const entries = [];
+    rawData.players.forEach(p => {
+        if (!Array.isArray(p.games)) return;
+        const match = p.games.find(g => String(g.date) === latestDate);
+        if (match) {
+            entries.push({
+                player: p,
+                game: match,
+                g: Number(match.g) || 0,
+                a: Number(match.a) || 0,
+                p: Number(match.p) || 0
+            });
+        }
+    });
+
+    entries.sort((x, y) => {
+        if (statMode === 'goals') {
+            if (y.g !== x.g) return y.g - x.g;
+            if (y.p !== x.p) return y.p - x.p;
+        } else if (statMode === 'assists') {
+            if (y.a !== x.a) return y.a - x.a;
+            if (y.p !== x.p) return y.p - x.p;
+        } else {
+            if (y.p !== x.p) return y.p - x.p;
+            if (y.g !== x.g) return y.g - x.g;
+        }
+        return y.a - x.a;
+    });
+
+    return { date: latestDate, entries };
+}
+
+function renderLastNightBar() {
+    const bar = document.getElementById('last-night-bar');
+    const { date, entries } = getLatestNightPerformers();
+
+    bar.innerHTML = '';
+    const labelEl = document.createElement('span');
+    labelEl.className = 'last-night-label';
+    labelEl.textContent = date ? `Kierros ${date}` : 'Viime kierros';
+    bar.appendChild(labelEl);
+
+    if (!entries.length) {
+        const emptyEl = document.createElement('span');
+        emptyEl.className = 'chip-sub';
+        emptyEl.textContent = 'Ei tuoreita ottelumerkintöjä';
+        bar.appendChild(emptyEl);
+        return;
+    }
+
+    entries.slice(0, 10).forEach(({ player, g, a, p }) => {
+        const pill = document.createElement('div');
+        pill.className = 'night-pill' + (highlightedId === player.id ? ' highlighted' : '');
+        const lastName = player.name.split(' ').slice(1).join(' ') || player.name;
+        const statText = statMode === 'goals' ? `${g} M` : (statMode === 'assists' ? `${a} S` : `${g}+${a}=${p}`);
+
+        pill.innerHTML = `<span class="color-dot" style="background:${player.color}"></span><span>${lastName}</span><span class="night-stat">${statText}</span>`;
+
+        pill.addEventListener('click', () => {
+            if (highlightedId === player.id) {
+                highlightedId = null;
+                renderLastNightBar();
+                renderChips();
+                updateHighlight();
+                return;
+            }
+
+            highlightedId = player.id;
+            if (!selectedIds.has(player.id)) {
+                selectedIds.add(player.id);
+                refreshAll();
+            } else {
+                renderLastNightBar();
+                renderChips();
+                updateHighlight();
+            }
+        });
+
+        bar.appendChild(pill);
     });
 }
 
@@ -277,6 +386,7 @@ async function init() {
 
 function refreshAll() {
     syncUrl();
+    renderLastNightBar();
     renderChips();
     renderSidebar(document.getElementById('search').value);
     renderChart();
@@ -300,6 +410,7 @@ function renderChips() {
 
         chip.addEventListener('click', () => {
             highlightedId = (highlightedId === p.id) ? null : p.id;
+            renderLastNightBar();
             renderChips();
             updateHighlight();
         });
@@ -352,10 +463,12 @@ function renderSidebar(filterText = '') {
         if (!isMobile()) {
             item.addEventListener('mouseenter', () => {
                 highlightedId = p.id;
+                renderLastNightBar();
                 updateHighlight();
             });
             item.addEventListener('mouseleave', () => {
                 highlightedId = null;
+                renderLastNightBar();
                 updateHighlight();
             });
         }
@@ -454,10 +567,12 @@ function renderChart() {
                     const dsIndex = elements[0].datasetIndex;
                     const clickedId = chart.data.datasets[dsIndex].playerId;
                     highlightedId = (highlightedId === clickedId) ? null : clickedId;
+                    renderLastNightBar();
                     renderChips();
                     updateHighlight();
                 } else if (highlightedId) {
                     highlightedId = null;
+                    renderLastNightBar();
                     renderChips();
                     updateHighlight();
                 }
