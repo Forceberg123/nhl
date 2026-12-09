@@ -114,58 +114,74 @@ let chart = null;
 const isMobile = () => window.innerWidth <= 850;
 
 function getSortedPlayers() {
-    if (!rawData || !rawData.players) return [];
-    const copy = [...rawData.players];
+    if (!rawData || !Array.isArray(rawData.players)) return [];
 
-    copy.sort((a, b) => {
+    return [...rawData.players].sort((a, b) => {
+        const aP = Number(a.points) || 0;
+        const bP = Number(b.points) || 0;
+        const aG = Number(a.goals) || 0;
+        const bG = Number(b.goals) || 0;
+        const aA = Number(a.assists) || 0;
+        const bA = Number(b.assists) || 0;
+        const aGp = Number(a.gp) || 0;
+        const bGp = Number(b.gp) || 0;
+
         if (statMode === 'goals') {
-            if (b.goals !== a.goals) return b.goals - a.goals;
-            if (b.points !== a.points) return b.points - a.points;
+            if (bG !== aG) return bG - aG;
+            if (bP !== aP) return bP - aP;
         } else if (statMode === 'assists') {
-            if (b.assists !== a.assists) return b.assists - a.assists;
-            if (b.points !== a.points) return b.points - a.points;
+            if (bA !== aA) return bA - aA;
+            if (bP !== aP) return bP - aP;
         } else {
-            if (b.points !== a.points) return b.points - a.points;
-            if (b.goals !== a.goals) return b.goals - a.goals;
+            if (bP !== aP) return bP - aP;
+            if (bG !== aG) return bG - aG;
         }
-        return a.gp - b.gp;
+        return aGp - bGp;
     });
-
-    return copy;
 }
 
 function formatStatLabel(p) {
+    const goals = Number(p.goals) || 0;
+    const assists = Number(p.assists) || 0;
+    const points = Number(p.points) || 0;
+
     if (statMode === 'goals') {
-        return `<span class="player-stats">${p.goals} M<span class="player-sub">(${p.points} P)</span></span>`;
+        return `<span class="player-stats">${goals} M<span class="player-sub">(${points} P)</span></span>`;
     }
     if (statMode === 'assists') {
-        return `<span class="player-stats">${p.assists} S<span class="player-sub">(${p.points} P)</span></span>`;
+        return `<span class="player-stats">${assists} S<span class="player-sub">(${points} P)</span></span>`;
     }
-    return `<span class="player-stats">${p.goals}+${p.assists}=${p.points}</span>`;
+    return `<span class="player-stats">${goals}+${assists}=${points}</span>`;
 }
 
 function formatChipVal(p) {
-    if (statMode === 'goals') return `${p.goals} M`;
-    if (statMode === 'assists') return `${p.assists} S`;
-    return `${p.points} P`;
+    if (statMode === 'goals') return `${Number(p.goals) || 0} M`;
+    if (statMode === 'assists') return `${Number(p.assists) || 0} S`;
+    return `${Number(p.points) || 0} P`;
 }
 
 async function init() {
     try {
         const res = await fetch('nhl_finns.json?t=' + Date.now());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         rawData = await res.json();
-        
+
         const dt = new Date(rawData.updatedAt);
-        document.getElementById('updated-label').textContent = 
-            `Päivitetty: ${dt.toLocaleDateString('fi-FI')} klo ${dt.toLocaleTimeString('fi-FI', {hour: '2-digit', minute:'2-digit'})}`;
+        if (!Number.isNaN(dt.getTime())) {
+            document.getElementById('updated-label').textContent =
+                `Päivitetty: ${dt.toLocaleDateString('fi-FI')} klo ${dt.toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' })}`;
+        } else {
+            document.getElementById('updated-label').textContent = 'Tilastot ladattu';
+        }
 
         const sorted = getSortedPlayers();
         const defaultCount = isMobile() ? 5 : 10;
         sorted.slice(0, defaultCount).forEach(p => selectedIds.add(p.id));
-        
+
         refreshAll();
     } catch (e) {
-        document.getElementById('updated-label').textContent = "Virhe datan latauksessa.";
+        console.error(e);
+        document.getElementById('updated-label').textContent = `Virhe datan latauksessa: ${e.message}`;
     }
 }
 
@@ -185,7 +201,7 @@ function renderChips() {
         chip.className = 'chip' + (highlightedId === p.id ? ' highlighted' : '');
         const lastName = p.name.split(' ').slice(1).join(' ') || p.name;
         chip.innerHTML = `<span class="color-dot" style="background:${p.color}"></span>${lastName} <span class="chip-sub">${formatChipVal(p)}</span>`;
-        
+
         chip.addEventListener('click', () => {
             highlightedId = (highlightedId === p.id) ? null : p.id;
             renderChips();
@@ -198,7 +214,7 @@ function renderChips() {
 function renderSidebar(filterText = '') {
     const list = document.getElementById('player-list');
     list.innerHTML = '';
-    const q = filterText.toLowerCase();
+    const q = filterText.toLowerCase().trim();
     const sortedPlayers = getSortedPlayers();
 
     sortedPlayers.forEach((p, idx) => {
@@ -207,7 +223,7 @@ function renderSidebar(filterText = '') {
         const item = document.createElement('div');
         item.className = 'player-item' + (highlightedId === p.id ? ' highlighted' : '');
         const checked = selectedIds.has(p.id) ? 'checked' : '';
-        
+
         item.innerHTML = `
             <div class="player-left">
                 <input type="checkbox" ${checked}>
@@ -255,21 +271,24 @@ function buildDatasets() {
 
     return selectedPlayers.map(p => {
         let dataPoints = [];
+        const games = Array.isArray(p.games) ? p.games : [];
 
         if (xAxisMode === 'games') {
             dataPoints = [{ x: 0, y: 0, meta: null }];
-            p.games.forEach(g => {
-                dataPoints.push({ x: g.gameNum, y: g[statKey], meta: g });
+            games.forEach(g => {
+                dataPoints.push({ x: g.gameNum, y: Number(g[statKey]) || 0, meta: g });
             });
         } else {
-            const gameMap = new Map(p.games.map(g => [g.date, g]));
+            const gameMap = new Map(games.map(g => [g.date, g]));
+            const firstGameDate = games.length > 0 ? games[0].date : null;
             let currentVal = 0;
-            rawData.dates.forEach(d => {
+
+            (rawData.dates || []).forEach(d => {
                 if (gameMap.has(d)) {
                     const g = gameMap.get(d);
-                    currentVal = g[statKey];
+                    currentVal = Number(g[statKey]) || 0;
                     dataPoints.push({ x: d, y: currentVal, meta: g });
-                } else if (d >= p.games[0].date) {
+                } else if (firstGameDate && d >= firstGameDate) {
                     dataPoints.push({ x: d, y: currentVal, meta: null });
                 }
             });
@@ -391,7 +410,16 @@ document.querySelectorAll('#stat-group button').forEach(btn => {
     btn.addEventListener('click', () => {
         document.querySelectorAll('#stat-group button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+
+        const prevCount = selectedIds.size;
         statMode = btn.dataset.val;
+
+        if (prevCount === 5 || prevCount === 10) {
+            highlightedId = null;
+            const topPlayers = getSortedPlayers().slice(0, prevCount);
+            selectedIds = new Set(topPlayers.map(p => p.id));
+        }
+
         refreshAll();
     });
 });
