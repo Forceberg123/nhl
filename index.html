@@ -141,8 +141,13 @@ function formatStatLabel(p) {
     if (statMode === 'assists') {
         return `<span class="player-stats">${p.assists} S<span class="player-sub">(${p.points} P)</span></span>`;
     }
-    return `<span class="player-stats">${p.goals}+${p.assists}=${p.points}</span>`; }  function formatChipVal(p) { if (statMode === 'goals') return `${p.goals} M`;
-    if (statMode === 'assists') return `${p.assists} S`; return `${p.points} P`;
+    return `<span class="player-stats">${p.goals}+${p.assists}=${p.points}</span>`;
+}
+
+function formatChipVal(p) {
+    if (statMode === 'goals') return `${p.goals} M`;
+    if (statMode === 'assists') return `${p.assists} S`;
+    return `${p.points} P`;
 }
 
 async function init() {
@@ -152,7 +157,7 @@ async function init() {
         
         const dt = new Date(rawData.updatedAt);
         document.getElementById('updated-label').textContent = 
-            `Päivitetty: ${dt.toLocaleDateString('fi-FI')} klo${dt.toLocaleTimeString('fi-FI', {hour: '2-digit', minute:'2-digit'})}`;
+            `Päivitetty: ${dt.toLocaleDateString('fi-FI')} klo ${dt.toLocaleTimeString('fi-FI', {hour: '2-digit', minute:'2-digit'})}`;
 
         const sorted = getSortedPlayers();
         const defaultCount = isMobile() ? 5 : 10;
@@ -204,4 +209,216 @@ function renderSidebar(filterText = '') {
         const checked = selectedIds.has(p.id) ? 'checked' : '';
         
         item.innerHTML = `
-            <div class="player
+            <div class="player-left">
+                <input type="checkbox" ${checked}>
+                <span class="color-dot" style="background:${p.color}"></span>
+                <span class="player-name">${idx + 1}. ${p.name}</span>
+                <span class="team-tag">${p.team}</span>
+            </div>
+            ${formatStatLabel(p)}
+        `;
+
+        item.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'INPUT') {
+                const cb = item.querySelector('input');
+                cb.checked = !cb.checked;
+            }
+            if (selectedIds.has(p.id)) {
+                selectedIds.delete(p.id);
+                if (highlightedId === p.id) highlightedId = null;
+            } else {
+                selectedIds.add(p.id);
+                if (isMobile()) highlightedId = p.id;
+            }
+            refreshAll();
+        });
+
+        if (!isMobile()) {
+            item.addEventListener('mouseenter', () => {
+                highlightedId = p.id;
+                updateHighlight();
+            });
+            item.addEventListener('mouseleave', () => {
+                highlightedId = null;
+                updateHighlight();
+            });
+        }
+
+        list.appendChild(item);
+    });
+}
+
+function buildDatasets() {
+    const statKey = statMode === 'points' ? 'cumP' : (statMode === 'goals' ? 'cumG' : 'cumA');
+    const selectedPlayers = getSortedPlayers().filter(p => selectedIds.has(p.id));
+    const mobile = isMobile();
+
+    return selectedPlayers.map(p => {
+        let dataPoints = [];
+
+        if (xAxisMode === 'games') {
+            dataPoints = [{ x: 0, y: 0, meta: null }];
+            p.games.forEach(g => {
+                dataPoints.push({ x: g.gameNum, y: g[statKey], meta: g });
+            });
+        } else {
+            const gameMap = new Map(p.games.map(g => [g.date, g]));
+            let currentVal = 0;
+            rawData.dates.forEach(d => {
+                if (gameMap.has(d)) {
+                    const g = gameMap.get(d);
+                    currentVal = g[statKey];
+                    dataPoints.push({ x: d, y: currentVal, meta: g });
+                } else if (d >= p.games[0].date) {
+                    dataPoints.push({ x: d, y: currentVal, meta: null });
+                }
+            });
+        }
+
+        const isHighlighted = highlightedId === p.id;
+        const isDimmed = highlightedId && !isHighlighted;
+
+        return {
+            playerId: p.id,
+            label: `${p.name} (${p.team})`,
+            data: dataPoints,
+            borderColor: isDimmed ? p.color + '2A' : p.color,
+            backgroundColor: p.color,
+            borderWidth: isHighlighted ? 4 : (mobile ? 2 : 2.5),
+            pointRadius: (ctx) => {
+                if (!ctx.raw || !ctx.raw.meta) return 0;
+                if (isHighlighted) return 3.5;
+                return mobile ? 0 : 2;
+            },
+            pointHoverRadius: 6,
+            stepped: xAxisMode === 'date' ? 'before' : false,
+            tension: 0
+        };
+    });
+}
+
+function updateHighlight() {
+    if (!chart) return;
+    const mobile = isMobile();
+    chart.data.datasets.forEach(ds => {
+        const isHighlighted = highlightedId === ds.playerId;
+        const isDimmed = highlightedId && !isHighlighted;
+        ds.borderWidth = isHighlighted ? 4 : (mobile ? 2 : 2.5);
+        ds.borderColor = isDimmed ? ds.backgroundColor + '2A' : ds.backgroundColor;
+    });
+    chart.update('none');
+}
+
+function renderChart() {
+    const ctx = document.getElementById('nhlChart').getContext('2d');
+    const datasets = buildDatasets();
+    const mobile = isMobile();
+
+    if (chart) chart.destroy();
+
+    chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: xAxisMode === 'date' ? rawData.dates : undefined,
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'nearest', intersect: false },
+            onClick: (e, elements) => {
+                if (elements.length > 0) {
+                    const dsIndex = elements[0].datasetIndex;
+                    const clickedId = chart.data.datasets[dsIndex].playerId;
+                    highlightedId = (highlightedId === clickedId) ? null : clickedId;
+                    renderChips();
+                    updateHighlight();
+                } else if (highlightedId) {
+                    highlightedId = null;
+                    renderChips();
+                    updateHighlight();
+                }
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1e293b',
+                    titleColor: '#f8fafc',
+                    bodyColor: '#cbd5e1',
+                    borderColor: '#475569',
+                    borderWidth: 1,
+                    callbacks: {
+                        title: (items) => items[0].dataset.label,
+                        label: (item) => {
+                            const m = item.raw.meta;
+                            if (!m) return `Kauden saldo: ${item.raw.y}`;
+                            return [
+                                `${m.date} (#${m.gameNum} vs. ${m.opp})`,
+                                `Peli: ${m.g}+${m.a}=${m.p} | Yht: ${m.cumG}+${m.cumA}=${m.cumP}`
+                            ];
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    type: xAxisMode === 'games' ? 'linear' : 'category',
+                    title: { display: !mobile, text: xAxisMode === 'games' ? 'Pelatut ottelut' : 'Päivämäärä', color: '#94a3b8' },
+                    ticks: { color: '#94a3b8', maxTicksLimit: mobile ? 5 : 12, font: { size: mobile ? 10 : 12 } },
+                    grid: { color: '#1e293b' }
+                },
+                y: {
+                    beginAtZero: true,
+                    title: { display: !mobile, text: 'Kertymä', color: '#94a3b8' },
+                    ticks: { color: '#94a3b8', precision: 0, font: { size: mobile ? 10 : 12 } },
+                    grid: { color: '#334155' }
+                }
+            }
+        }
+    });
+}
+
+document.querySelectorAll('#xaxis-group button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('#xaxis-group button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        xAxisMode = btn.dataset.val;
+        renderChart();
+    });
+});
+
+document.querySelectorAll('#stat-group button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('#stat-group button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        statMode = btn.dataset.val;
+        refreshAll();
+    });
+});
+
+document.getElementById('btn-top5').addEventListener('click', () => {
+    highlightedId = null;
+    selectedIds = new Set(getSortedPlayers().slice(0, 5).map(p => p.id));
+    refreshAll();
+});
+
+document.getElementById('btn-top10').addEventListener('click', () => {
+    highlightedId = null;
+    selectedIds = new Set(getSortedPlayers().slice(0, 10).map(p => p.id));
+    refreshAll();
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+    highlightedId = null;
+    selectedIds.clear();
+    refreshAll();
+});
+
+document.getElementById('search').addEventListener('input', (e) => {
+    renderSidebar(e.target.value);
+});
+
+init();
+</script>
+</body>
+</html>
