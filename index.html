@@ -72,7 +72,7 @@
             .mobile-left-legend {
                 display: flex;
                 flex-direction: column;
-                gap: 4px;
+                gap: 3px;
                 position: absolute;
                 top: 16px;
                 left: 34px;
@@ -85,13 +85,14 @@
                 display: inline-flex;
                 align-items: center;
                 gap: 5px;
-                padding: 3px 7px;
+                padding: 2px 6px;
                 border-radius: 5px;
-                background: rgba(15, 23, 42, 0.78);
-                backdrop-filter: blur(2px);
-                border: 1px solid rgba(51, 65, 85, 0.85);
+                background: rgba(15, 23, 42, 0.42);
+                backdrop-filter: blur(1px);
+                border: 1px solid rgba(51, 65, 85, 0.45);
                 color: var(--text-main);
-                font-size: 0.72rem;
+                opacity: 0.62;
+                font-size: 0.71rem;
                 font-weight: 600;
                 line-height: 1.2;
                 width: fit-content;
@@ -99,15 +100,17 @@
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
+                transition: opacity 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
             }
             .left-name-btn.highlighted {
+                opacity: 1;
                 border-color: var(--accent);
-                background: rgba(15, 23, 42, 0.94);
+                background: rgba(15, 23, 42, 0.92);
                 color: #fff;
             }
             .left-name-val {
                 color: var(--text-muted);
-                font-size: 0.68rem;
+                font-size: 0.67rem;
                 font-variant-numeric: tabular-nums;
             }
 
