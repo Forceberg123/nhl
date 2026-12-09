@@ -116,6 +116,13 @@ let xAxisMode = 'date';
 let statMode = 'points';
 let chart = null;
 
+const DASH_PATTERNS = [
+    [],
+    [8, 4],
+    [2, 4],
+    [14, 4, 4, 4]
+];
+
 const isMobile = () => window.innerWidth <= 850;
 
 function getSortedPlayers() {
@@ -143,6 +150,20 @@ function getSortedPlayers() {
         }
         return aGp - bGp;
     });
+}
+
+function getTeamDashMap(sortedPlayers) {
+    const teamCounts = new Map();
+    const dashById = new Map();
+
+    sortedPlayers.forEach(p => {
+        const teamKey = String(p.team || '').toUpperCase();
+        const indexInTeam = teamCounts.get(teamKey) || 0;
+        teamCounts.set(teamKey, indexInTeam + 1);
+        dashById.set(p.id, DASH_PATTERNS[indexInTeam % DASH_PATTERNS.length]);
+    });
+
+    return dashById;
 }
 
 function updateActiveButtons() {
@@ -264,13 +285,18 @@ function refreshAll() {
 function renderChips() {
     const container = document.getElementById('active-chips');
     container.innerHTML = '';
-    const selectedPlayers = getSortedPlayers().filter(p => selectedIds.has(p.id));
+    const sortedPlayers = getSortedPlayers();
+    const dashById = getTeamDashMap(sortedPlayers);
+    const selectedPlayers = sortedPlayers.filter(p => selectedIds.has(p.id));
 
     selectedPlayers.forEach(p => {
+        const dash = dashById.get(p.id) || [];
+        const borderStyle = dash.length === 0 ? 'solid' : (dash[0] <= 2 ? 'dotted' : 'dashed');
+
         const chip = document.createElement('div');
         chip.className = 'chip' + (highlightedId === p.id ? ' highlighted' : '');
         const lastName = p.name.split(' ').slice(1).join(' ') || p.name;
-        chip.innerHTML = `<span class="color-dot" style="background:${p.color}"></span>${lastName} <span class="chip-sub">${formatChipVal(p)}</span>`;
+        chip.innerHTML = `<span class="color-dot" style="background:${p.color};border:1.5px ${borderStyle} #f8fafc"></span>${lastName} <span class="chip-sub">${formatChipVal(p)}</span>`;
 
         chip.addEventListener('click', () => {
             highlightedId = (highlightedId === p.id) ? null : p.id;
@@ -286,9 +312,13 @@ function renderSidebar(filterText = '') {
     list.innerHTML = '';
     const q = filterText.toLowerCase().trim();
     const sortedPlayers = getSortedPlayers();
+    const dashById = getTeamDashMap(sortedPlayers);
 
     sortedPlayers.forEach((p, idx) => {
         if (q && !p.name.toLowerCase().includes(q) && !p.team.toLowerCase().includes(q)) return;
+
+        const dash = dashById.get(p.id) || [];
+        const borderStyle = dash.length === 0 ? 'solid' : (dash[0] <= 2 ? 'dotted' : 'dashed');
 
         const item = document.createElement('div');
         item.className = 'player-item' + (highlightedId === p.id ? ' highlighted' : '');
@@ -297,7 +327,7 @@ function renderSidebar(filterText = '') {
         item.innerHTML = `
             <div class="player-left">
                 <input type="checkbox" ${checked}>
-                <span class="color-dot" style="background:${p.color}"></span>
+                <span class="color-dot" style="background:${p.color};border:1.5px ${borderStyle} #f8fafc"></span>
                 <span class="player-name">${idx + 1}. ${p.name}</span>
                 <span class="team-tag">${p.team}</span>
             </div>
@@ -336,7 +366,9 @@ function renderSidebar(filterText = '') {
 
 function buildDatasets() {
     const statKey = statMode === 'points' ? 'cumP' : (statMode === 'goals' ? 'cumG' : 'cumA');
-    const selectedPlayers = getSortedPlayers().filter(p => selectedIds.has(p.id));
+    const sortedPlayers = getSortedPlayers();
+    const dashById = getTeamDashMap(sortedPlayers);
+    const selectedPlayers = sortedPlayers.filter(p => selectedIds.has(p.id));
     const mobile = isMobile();
 
     return selectedPlayers.map(p => {
@@ -366,6 +398,7 @@ function buildDatasets() {
 
         const isHighlighted = highlightedId === p.id;
         const isDimmed = highlightedId && !isHighlighted;
+        const borderDash = dashById.get(p.id) || [];
 
         return {
             playerId: p.id,
@@ -373,6 +406,7 @@ function buildDatasets() {
             data: dataPoints,
             borderColor: isDimmed ? p.color + '2A' : p.color,
             backgroundColor: p.color,
+            borderDash: borderDash,
             borderWidth: isHighlighted ? 4 : (mobile ? 2 : 2.5),
             pointRadius: (ctx) => {
                 if (!ctx.raw || !ctx.raw.meta) return 0;
