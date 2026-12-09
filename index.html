@@ -38,6 +38,8 @@
         .main-container { display: flex; flex: 1; overflow: hidden; }
         .chart-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; }
         .chart-section { flex: 1; padding: 16px; position: relative; min-width: 0; }
+
+        .mobile-left-legend { display: none; }
         
         .active-chips { display: none; gap: 6px; padding: 8px 12px; overflow-x: auto; background: var(--bg-panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; }
         .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--bg-dark); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
@@ -65,7 +67,50 @@
             .controls { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
             .last-night-bar { padding: 6px 12px; }
             .main-container { flex-direction: column; overflow: visible; }
-            .chart-section { height: 52vh; min-height: 300px; padding: 10px 8px 6px 4px; }
+            .chart-section { height: 54vh; min-height: 310px; padding: 10px 8px 6px 4px; }
+
+            .mobile-left-legend {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                position: absolute;
+                top: 16px;
+                left: 34px;
+                z-index: 4;
+                pointer-events: none;
+                max-width: 46vw;
+            }
+            .left-name-btn {
+                pointer-events: auto;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 3px 7px;
+                border-radius: 5px;
+                background: rgba(15, 23, 42, 0.78);
+                backdrop-filter: blur(2px);
+                border: 1px solid rgba(51, 65, 85, 0.85);
+                color: var(--text-main);
+                font-size: 0.72rem;
+                font-weight: 600;
+                line-height: 1.2;
+                width: fit-content;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .left-name-btn.highlighted {
+                border-color: var(--accent);
+                background: rgba(15, 23, 42, 0.94);
+                color: #fff;
+            }
+            .left-name-val {
+                color: var(--text-muted);
+                font-size: 0.68rem;
+                font-variant-numeric: tabular-nums;
+            }
+
             .active-chips { display: flex; }
             .sidebar { width: 100%; border-left: none; border-top: none; max-height: none; }
             .player-list { max-height: 420px; }
@@ -108,6 +153,7 @@
 <div class="main-container">
     <div class="chart-wrapper">
         <div class="chart-section">
+            <div class="mobile-left-legend" id="mobile-left-legend"></div>
             <canvas id="nhlChart"></canvas>
         </div>
         <div class="active-chips" id="active-chips"></div>
@@ -240,9 +286,7 @@ function renderLastNightBar() {
         pill.addEventListener('click', () => {
             if (highlightedId === player.id) {
                 highlightedId = null;
-                renderLastNightBar();
-                renderChips();
-                updateHighlight();
+                refreshSelectionHighlights();
                 return;
             }
 
@@ -251,9 +295,7 @@ function renderLastNightBar() {
                 selectedIds.add(player.id);
                 refreshAll();
             } else {
-                renderLastNightBar();
-                renderChips();
-                updateHighlight();
+                refreshSelectionHighlights();
             }
         });
 
@@ -387,9 +429,46 @@ async function init() {
 function refreshAll() {
     syncUrl();
     renderLastNightBar();
+    renderMobileLeftLegend();
     renderChips();
     renderSidebar(document.getElementById('search').value);
     renderChart();
+}
+
+function refreshSelectionHighlights() {
+    renderLastNightBar();
+    renderMobileLeftLegend();
+    renderChips();
+    updateHighlight();
+}
+
+function renderMobileLeftLegend() {
+    const container = document.getElementById('mobile-left-legend');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const sortedPlayers = getSortedPlayers();
+    const dashById = getTeamDashMap(sortedPlayers);
+    const selectedPlayers = sortedPlayers.filter(p => selectedIds.has(p.id));
+
+    selectedPlayers.forEach(p => {
+        const dash = dashById.get(p.id) || [];
+        const borderStyle = dash.length === 0 ? 'solid' : (dash[0] <= 2 ? 'dotted' : 'dashed');
+        const lastName = p.name.split(' ').slice(1).join(' ') || p.name;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'left-name-btn' + (highlightedId === p.id ? ' highlighted' : '');
+        btn.innerHTML = `<span class="color-dot" style="width:8px;height:8px;background:${p.color};border:1.5px ${borderStyle} #f8fafc"></span><span>${lastName}</span><span class="left-name-val">${formatChipVal(p)}</span>`;
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            highlightedId = (highlightedId === p.id) ? null : p.id;
+            refreshSelectionHighlights();
+        });
+
+        container.appendChild(btn);
+    });
 }
 
 function renderChips() {
@@ -410,9 +489,7 @@ function renderChips() {
 
         chip.addEventListener('click', () => {
             highlightedId = (highlightedId === p.id) ? null : p.id;
-            renderLastNightBar();
-            renderChips();
-            updateHighlight();
+            refreshSelectionHighlights();
         });
         container.appendChild(chip);
     });
@@ -567,14 +644,10 @@ function renderChart() {
                     const dsIndex = elements[0].datasetIndex;
                     const clickedId = chart.data.datasets[dsIndex].playerId;
                     highlightedId = (highlightedId === clickedId) ? null : clickedId;
-                    renderLastNightBar();
-                    renderChips();
-                    updateHighlight();
+                    refreshSelectionHighlights();
                 } else if (highlightedId) {
                     highlightedId = null;
-                    renderLastNightBar();
-                    renderChips();
-                    updateHighlight();
+                    refreshSelectionHighlights();
                 }
             },
             plugins: {
