@@ -88,6 +88,7 @@
         </div>
         <div class="btn-group">
             <button id="btn-share" title="Kopioi linkki tähän näkymään">Jaa</button>
+            <button id="btn-png" title="Lataa valittu graafi PNG-kuvana">Kuva (PNG)</button>
         </div>
     </div>
 </header>
@@ -167,7 +168,7 @@ function syncUrl() {
 
         window.history.replaceState({}, '', url);
     } catch (e) {
-        // Ohitetaan virhe, jos sivu avataan rajoitetussa kontekstissa
+        // Ohitetaan virhe rajoitetussa kontekstissa
     }
 }
 
@@ -466,6 +467,57 @@ function renderChart() {
     });
 }
 
+function exportChartPng() {
+    if (!chart || !chart.canvas) return;
+
+    const srcCanvas = chart.canvas;
+    const width = srcCanvas.width;
+    const height = srcCanvas.height;
+    const scale = window.devicePixelRatio || 1;
+
+    const headerH = Math.round(46 * scale);
+    const footerH = Math.round(40 * scale);
+    const padX = Math.round(16 * scale);
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = width;
+    outCanvas.height = height + headerH + footerH;
+
+    const ctx = outCanvas.getContext('2d');
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+
+    const statLabel = statMode === 'goals' ? 'Maalit' : (statMode === 'assists' ? 'Syötöt' : 'Pisteet');
+    const axisLabel = xAxisMode === 'games' ? 'Ottelut' : 'Kalenteripäivät';
+    const updatedText = document.getElementById('updated-label').textContent || '';
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `700 ${Math.round(15 * scale)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`Suomalaiset NHL:ssä 2026–2027 · ${statLabel} (${axisLabel})`, padX, headerH * 0.42);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `500 ${Math.round(11 * scale)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    ctx.fillText(updatedText, padX, headerH * 0.78);
+
+    ctx.drawImage(srcCanvas, 0, headerH, width, height);
+
+    const selectedPlayers = getSortedPlayers().filter(p => selectedIds.has(p.id));
+    const summaryText = selectedPlayers.slice(0, 8).map(p => {
+        const lastName = p.name.split(' ').slice(1).join(' ') || p.name;
+        return `${lastName} (${formatChipVal(p)})`;
+    }).join(' · ');
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `500 ${Math.round(11 * scale)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    ctx.fillText(summaryText || 'Ei valittuja pelaajia', padX, height + headerH + footerH * 0.5, outCanvas.width - padX * 2);
+
+    const link = document.createElement('a');
+    link.download = `suomalaiset-nhl-${statMode}-${xAxisMode}.png`;
+    link.href = outCanvas.toDataURL('image/png');
+    link.click();
+}
+
 document.querySelectorAll('#xaxis-group button').forEach(btn => {
     btn.addEventListener('click', () => {
         xAxisMode = btn.dataset.val;
@@ -523,6 +575,8 @@ document.getElementById('btn-share').addEventListener('click', async () => {
         window.prompt('Kopioi linkki tästä:', window.location.href);
     }
 });
+
+document.getElementById('btn-png').addEventListener('click', exportChartPng);
 
 document.getElementById('search').addEventListener('input', (e) => {
     renderSidebar(e.target.value);
