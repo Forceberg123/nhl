@@ -31,12 +31,12 @@
         .chart-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; }
         .chart-section { flex: 1; padding: 16px; position: relative; min-width: 0; }
         
-        /* Mobiilin pikakorostuspalkki valituille pelaajille */
         .active-chips { display: none; gap: 6px; padding: 8px 12px; overflow-x: auto; background: var(--bg-panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; }
         .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--bg-dark); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
         .chip.highlighted { border-color: var(--accent); background: rgba(56, 189, 248, 0.15); }
+        .chip-sub { color: var(--text-muted); font-weight: 500; font-size: 0.72rem; }
 
-        .sidebar { width: 340px; background: var(--bg-panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar { width: 350px; background: var(--bg-panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
         .sidebar-header { padding: 12px; border-bottom: 1px solid var(--border); }
         .search-box { width: 100%; padding: 8px 12px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.9rem; }
         .player-list { flex: 1; overflow-y: auto; padding: 6px; }
@@ -47,7 +47,8 @@
         .color-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
         .player-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
         .team-tag { font-size: 0.75rem; color: var(--text-muted); }
-        .player-stats { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); margin-left: 8px; }
+        .player-stats { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); margin-left: 8px; text-align: right; white-space: nowrap; }
+        .player-sub { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; margin-left: 4px; }
 
         @media (max-width: 850px) {
             body { height: auto; overflow-y: auto; }
@@ -112,6 +113,43 @@ let chart = null;
 
 const isMobile = () => window.innerWidth <= 850;
 
+function getSortedPlayers() {
+    if (!rawData || !rawData.players) return [];
+    const copy = [...rawData.players];
+
+    copy.sort((a, b) => {
+        if (statMode === 'goals') {
+            if (b.goals !== a.goals) return b.goals - a.goals;
+            if (b.points !== a.points) return b.points - a.points;
+        } else if (statMode === 'assists') {
+            if (b.assists !== a.assists) return b.assists - a.assists;
+            if (b.points !== a.points) return b.points - a.points;
+        } else {
+            if (b.points !== a.points) return b.points - a.points;
+            if (b.goals !== a.goals) return b.goals - a.goals;
+        }
+        return a.gp - b.gp;
+    });
+
+    return copy;
+}
+
+function formatStatLabel(p) {
+    if (statMode === 'goals') {
+        return `<span class="player-stats">${p.goals} M<span class="player-sub">(${p.points} P)</span></span>`;
+    }
+    if (statMode === 'assists') {
+        return `<span class="player-stats">${p.assists} S<span class="player-sub">(${p.points} P)</span></span>`;
+    }
+    return `<span class="player-stats">${p.goals}+${p.assists}=${p.points}</span>`;
+}
+
+function formatChipVal(p) {
+    if (statMode === 'goals') return `${p.goals} M`;
+    if (statMode === 'assists') return `${p.assists} S`;
+    return `${p.points} P`;
+}
+
 async function init() {
     try {
         const res = await fetch('nhl_finns.json?t=' + Date.now());
@@ -121,9 +159,9 @@ async function init() {
         document.getElementById('updated-label').textContent = 
             `Päivitetty: ${dt.toLocaleDateString('fi-FI')} klo ${dt.toLocaleTimeString('fi-FI', {hour: '2-digit', minute:'2-digit'})}`;
 
-        // Mobiilissa oletuksena Top 5 selkeyden vuoksi, työpöydällä Top 10
+        const sorted = getSortedPlayers();
         const defaultCount = isMobile() ? 5 : 10;
-        rawData.players.slice(0, defaultCount).forEach(p => selectedIds.add(p.id));
+        sorted.slice(0, defaultCount).forEach(p => selectedIds.add(p.id));
         
         refreshAll();
     } catch (e) {
@@ -140,13 +178,13 @@ function refreshAll() {
 function renderChips() {
     const container = document.getElementById('active-chips');
     container.innerHTML = '';
-    const selectedPlayers = rawData.players.filter(p => selectedIds.has(p.id));
+    const selectedPlayers = getSortedPlayers().filter(p => selectedIds.has(p.id));
 
     selectedPlayers.forEach(p => {
         const chip = document.createElement('div');
         chip.className = 'chip' + (highlightedId === p.id ? ' highlighted' : '');
         const lastName = p.name.split(' ').slice(1).join(' ') || p.name;
-        chip.innerHTML = `<span class="color-dot" style="background:${p.color}"></span>${lastName} (${p.points})`;
+        chip.innerHTML = `<span class="color-dot" style="background:${p.color}"></span>${lastName} <span class="chip-sub">${formatChipVal(p)}</span>`;
         
         chip.addEventListener('click', () => {
             highlightedId = (highlightedId === p.id) ? null : p.id;
@@ -161,8 +199,9 @@ function renderSidebar(filterText = '') {
     const list = document.getElementById('player-list');
     list.innerHTML = '';
     const q = filterText.toLowerCase();
+    const sortedPlayers = getSortedPlayers();
 
-    rawData.players.forEach((p, idx) => {
+    sortedPlayers.forEach((p, idx) => {
         if (q && !p.name.toLowerCase().includes(q) && !p.team.toLowerCase().includes(q)) return;
 
         const item = document.createElement('div');
@@ -176,7 +215,7 @@ function renderSidebar(filterText = '') {
                 <span class="player-name">${idx + 1}. ${p.name}</span>
                 <span class="team-tag">${p.team}</span>
             </div>
-            <div class="player-stats">${p.goals}+${p.assists}=${p.points}</div>
+            ${formatStatLabel(p)}
         `;
 
         item.addEventListener('click', (e) => {
@@ -189,7 +228,7 @@ function renderSidebar(filterText = '') {
                 if (highlightedId === p.id) highlightedId = null;
             } else {
                 selectedIds.add(p.id);
-                if (isMobile()) highlightedId = p.id; // Mobiilissa uusi valinta korostuu heti
+                if (isMobile()) highlightedId = p.id;
             }
             refreshAll();
         });
@@ -211,7 +250,7 @@ function renderSidebar(filterText = '') {
 
 function buildDatasets() {
     const statKey = statMode === 'points' ? 'cumP' : (statMode === 'goals' ? 'cumG' : 'cumA');
-    const selectedPlayers = rawData.players.filter(p => selectedIds.has(p.id));
+    const selectedPlayers = getSortedPlayers().filter(p => selectedIds.has(p.id));
     const mobile = isMobile();
 
     return selectedPlayers.map(p => {
@@ -353,19 +392,19 @@ document.querySelectorAll('#stat-group button').forEach(btn => {
         document.querySelectorAll('#stat-group button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         statMode = btn.dataset.val;
-        renderChart();
+        refreshAll();
     });
 });
 
 document.getElementById('btn-top5').addEventListener('click', () => {
     highlightedId = null;
-    selectedIds = new Set(rawData.players.slice(0, 5).map(p => p.id));
+    selectedIds = new Set(getSortedPlayers().slice(0, 5).map(p => p.id));
     refreshAll();
 });
 
 document.getElementById('btn-top10').addEventListener('click', () => {
     highlightedId = null;
-    selectedIds = new Set(rawData.players.slice(0, 10).map(p => p.id));
+    selectedIds = new Set(getSortedPlayers().slice(0, 10).map(p => p.id));
     refreshAll();
 });
 
