@@ -186,6 +186,23 @@ const DASH_PATTERNS = [
 
 const isMobile = () => window.innerWidth <= 850;
 
+function formatDateFiDash(dateStr) {
+    if (!dateStr) return '';
+    const str = String(dateStr).trim();
+    const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (isoMatch) {
+        return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+    }
+    const parsed = new Date(str);
+    if (!Number.isNaN(parsed.getTime())) {
+        const dd = String(parsed.getDate()).padStart(2, '0');
+        const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+        const yyyy = String(parsed.getFullYear());
+        return `${dd}-${mm}-${yyyy}`;
+    }
+    return str;
+}
+
 function getSortedPlayers() {
     if (!rawData || !Array.isArray(rawData.players)) return [];
 
@@ -267,7 +284,7 @@ function renderLastNightBar() {
     bar.innerHTML = '';
     const labelEl = document.createElement('span');
     labelEl.className = 'last-night-label';
-    labelEl.textContent = date ? `Kierros ${date}` : 'Viime kierros';
+    labelEl.textContent = date ? `Kierros ${formatDateFiDash(date)}` : 'Viime kierros';
     bar.appendChild(labelEl);
 
     if (!entries.length) {
