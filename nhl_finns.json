@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:23:39Z",
+  "updatedAt": "2026-12-11T23:15:16Z",
   "season": "20262027",
   "dates": [
     "2026-09-29",
@@ -71,7 +71,8 @@
     "2026-12-06",
     "2026-12-07",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
   "players": [
     {
@@ -763,10 +764,10 @@
       "name": "Mikael Granlund",
       "team": "ANA",
       "color": "#F47A38",
-      "gp": 31,
+      "gp": 32,
       "goals": 9,
-      "assists": 27,
-      "points": 36,
+      "assists": 28,
+      "points": 37,
       "games": [
         {
           "gameNum": 1,
@@ -1108,6 +1109,17 @@
           "cumG": 9,
           "cumA": 27,
           "cumP": 36
+        },
+        {
+          "gameNum": 32,
+          "date": "2026-12-10",
+          "opp": "MTL",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 9,
+          "cumA": 28,
+          "cumP": 37
         }
       ]
     },
@@ -2098,10 +2110,10 @@
       "name": "Kaapo Kakko",
       "team": "SEA",
       "color": "#99D9D9",
-      "gp": 29,
+      "gp": 30,
       "goals": 6,
-      "assists": 12,
-      "points": 18,
+      "assists": 13,
+      "points": 19,
       "games": [
         {
           "gameNum": 1,
@@ -2421,6 +2433,17 @@
           "cumG": 6,
           "cumA": 12,
           "cumP": 18
+        },
+        {
+          "gameNum": 30,
+          "date": "2026-12-10",
+          "opp": "WSH",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 6,
+          "cumA": 13,
+          "cumP": 19
         }
       ]
     },
@@ -2429,7 +2452,7 @@
       "name": "Kasperi Kapanen",
       "team": "EDM",
       "color": "#FF4C00",
-      "gp": 33,
+      "gp": 34,
       "goals": 7,
       "assists": 10,
       "points": 17,
@@ -2796,6 +2819,17 @@
           "cumG": 7,
           "cumA": 10,
           "cumP": 17
+        },
+        {
+          "gameNum": 34,
+          "date": "2026-12-10",
+          "opp": "BUF",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 7,
+          "cumA": 10,
+          "cumP": 17
         }
       ]
     },
@@ -2804,7 +2838,7 @@
       "name": "Anton Lundell",
       "team": "FLA",
       "color": "#C8102E",
-      "gp": 30,
+      "gp": 31,
       "goals": 9,
       "assists": 7,
       "points": 16,
@@ -3138,6 +3172,17 @@
           "cumG": 9,
           "cumA": 7,
           "cumP": 16
+        },
+        {
+          "gameNum": 31,
+          "date": "2026-12-10",
+          "opp": "PIT",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 9,
+          "cumA": 7,
+          "cumP": 16
         }
       ]
     },
@@ -3146,7 +3191,7 @@
       "name": "Matias Maccelli",
       "team": "NYI",
       "color": "#00539B",
-      "gp": 21,
+      "gp": 22,
       "goals": 3,
       "assists": 11,
       "points": 14,
@@ -3375,6 +3420,17 @@
           "gameNum": 21,
           "date": "2026-12-07",
           "opp": "COL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 3,
+          "cumA": 11,
+          "cumP": 14
+        },
+        {
+          "gameNum": 22,
+          "date": "2026-12-10",
+          "opp": "CGY",
           "g": 0,
           "a": 0,
           "p": 0,
@@ -3985,7 +4041,7 @@
       "name": "Teuvo Teravainen",
       "team": "CHI",
       "color": "#CF0A2C",
-      "gp": 28,
+      "gp": 29,
       "goals": 4,
       "assists": 8,
       "points": 12,
@@ -4291,6 +4347,17 @@
           "gameNum": 28,
           "date": "2026-12-08",
           "opp": "PIT",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 4,
+          "cumA": 8,
+          "cumP": 12
+        },
+        {
+          "gameNum": 29,
+          "date": "2026-12-10",
+          "opp": "WPG",
           "g": 0,
           "a": 0,
           "p": 0,
@@ -4967,7 +5034,7 @@
       "name": "Ville Koivunen",
       "team": "PIT",
       "color": "#FCB514",
-      "gp": 27,
+      "gp": 28,
       "goals": 3,
       "assists": 8,
       "points": 11,
@@ -5268,6 +5335,17 @@
           "cumG": 3,
           "cumA": 8,
           "cumP": 11
+        },
+        {
+          "gameNum": 28,
+          "date": "2026-12-10",
+          "opp": "FLA",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 3,
+          "cumA": 8,
+          "cumP": 11
         }
       ]
     },
@@ -5276,7 +5354,7 @@
       "name": "Eetu Luostarinen",
       "team": "FLA",
       "color": "#C8102E",
-      "gp": 31,
+      "gp": 32,
       "goals": 6,
       "assists": 4,
       "points": 10,
@@ -5621,6 +5699,17 @@
           "cumG": 6,
           "cumA": 4,
           "cumP": 10
+        },
+        {
+          "gameNum": 32,
+          "date": "2026-12-10",
+          "opp": "PIT",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 6,
+          "cumA": 4,
+          "cumP": 10
         }
       ]
     },
@@ -5629,7 +5718,7 @@
       "name": "Niko Mikkola",
       "team": "FLA",
       "color": "#C8102E",
-      "gp": 31,
+      "gp": 32,
       "goals": 3,
       "assists": 6,
       "points": 9,
@@ -5974,6 +6063,437 @@
           "cumG": 3,
           "cumA": 6,
           "cumP": 9
+        },
+        {
+          "gameNum": 32,
+          "date": "2026-12-10",
+          "opp": "PIT",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 3,
+          "cumA": 6,
+          "cumP": 9
+        }
+      ]
+    },
+    {
+      "id": 8477493,
+      "name": "Aleksander Barkov",
+      "team": "FLA",
+      "color": "#C8102E",
+      "gp": 10,
+      "goals": 3,
+      "assists": 5,
+      "points": 8,
+      "games": [
+        {
+          "gameNum": 1,
+          "date": "2026-09-29",
+          "opp": "CAR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 2,
+          "date": "2026-10-01",
+          "opp": "SJS",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 3,
+          "date": "2026-11-25",
+          "opp": "OTT",
+          "g": 1,
+          "a": 0,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 4,
+          "date": "2026-11-27",
+          "opp": "WSH",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 5,
+          "date": "2026-11-28",
+          "opp": "TBL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 6,
+          "date": "2026-12-01",
+          "opp": "NYI",
+          "g": 0,
+          "a": 2,
+          "p": 2,
+          "cumG": 1,
+          "cumA": 2,
+          "cumP": 3
+        },
+        {
+          "gameNum": 7,
+          "date": "2026-12-03",
+          "opp": "TOR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 2,
+          "cumP": 3
+        },
+        {
+          "gameNum": 8,
+          "date": "2026-12-05",
+          "opp": "MTL",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 3,
+          "cumP": 4
+        },
+        {
+          "gameNum": 9,
+          "date": "2026-12-08",
+          "opp": "BOS",
+          "g": 1,
+          "a": 1,
+          "p": 2,
+          "cumG": 2,
+          "cumA": 4,
+          "cumP": 6
+        },
+        {
+          "gameNum": 10,
+          "date": "2026-12-10",
+          "opp": "PIT",
+          "g": 1,
+          "a": 1,
+          "p": 2,
+          "cumG": 3,
+          "cumA": 5,
+          "cumP": 8
+        }
+      ]
+    },
+    {
+      "id": 8482775,
+      "name": "Oliver Kapanen",
+      "team": "MTL",
+      "color": "#AF1E2D",
+      "gp": 26,
+      "goals": 5,
+      "assists": 2,
+      "points": 7,
+      "games": [
+        {
+          "gameNum": 1,
+          "date": "2026-10-17",
+          "opp": "BUF",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 2,
+          "date": "2026-10-20",
+          "opp": "SJS",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 3,
+          "date": "2026-10-23",
+          "opp": "CHI",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 4,
+          "date": "2026-10-25",
+          "opp": "WPG",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 5,
+          "date": "2026-10-27",
+          "opp": "STL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 6,
+          "date": "2026-10-29",
+          "opp": "DAL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 7,
+          "date": "2026-10-31",
+          "opp": "PIT",
+          "g": 1,
+          "a": 0,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 8,
+          "date": "2026-11-03",
+          "opp": "WPG",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 9,
+          "date": "2026-11-05",
+          "opp": "UTA",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 10,
+          "date": "2026-11-07",
+          "opp": "TOR",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 1,
+          "cumP": 2
+        },
+        {
+          "gameNum": 11,
+          "date": "2026-11-10",
+          "opp": "MIN",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 1,
+          "cumP": 2
+        },
+        {
+          "gameNum": 12,
+          "date": "2026-11-12",
+          "opp": "BOS",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 1,
+          "cumP": 2
+        },
+        {
+          "gameNum": 13,
+          "date": "2026-11-14",
+          "opp": "COL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 1,
+          "cumP": 2
+        },
+        {
+          "gameNum": 14,
+          "date": "2026-11-16",
+          "opp": "NYR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 1,
+          "cumP": 2
+        },
+        {
+          "gameNum": 15,
+          "date": "2026-11-18",
+          "opp": "NJD",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 2,
+          "cumP": 3
+        },
+        {
+          "gameNum": 16,
+          "date": "2026-11-19",
+          "opp": "CAR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 2,
+          "cumP": 3
+        },
+        {
+          "gameNum": 17,
+          "date": "2026-11-21",
+          "opp": "PHI",
+          "g": 1,
+          "a": 0,
+          "p": 1,
+          "cumG": 2,
+          "cumA": 2,
+          "cumP": 4
+        },
+        {
+          "gameNum": 18,
+          "date": "2026-11-23",
+          "opp": "LAK",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 2,
+          "cumA": 2,
+          "cumP": 4
+        },
+        {
+          "gameNum": 19,
+          "date": "2026-11-25",
+          "opp": "COL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 2,
+          "cumA": 2,
+          "cumP": 4
+        },
+        {
+          "gameNum": 20,
+          "date": "2026-11-28",
+          "opp": "VGK",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 2,
+          "cumA": 2,
+          "cumP": 4
+        },
+        {
+          "gameNum": 21,
+          "date": "2026-11-30",
+          "opp": "UTA",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 2,
+          "cumA": 2,
+          "cumP": 4
+        },
+        {
+          "gameNum": 22,
+          "date": "2026-12-02",
+          "opp": "TBL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 2,
+          "cumA": 2,
+          "cumP": 4
+        },
+        {
+          "gameNum": 23,
+          "date": "2026-12-05",
+          "opp": "FLA",
+          "g": 2,
+          "a": 0,
+          "p": 2,
+          "cumG": 4,
+          "cumA": 2,
+          "cumP": 6
+        },
+        {
+          "gameNum": 24,
+          "date": "2026-12-06",
+          "opp": "OTT",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 4,
+          "cumA": 2,
+          "cumP": 6
+        },
+        {
+          "gameNum": 25,
+          "date": "2026-12-08",
+          "opp": "VGK",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 4,
+          "cumA": 2,
+          "cumP": 6
+        },
+        {
+          "gameNum": 26,
+          "date": "2026-12-10",
+          "opp": "ANA",
+          "g": 1,
+          "a": 0,
+          "p": 1,
+          "cumG": 5,
+          "cumA": 2,
+          "cumP": 7
         }
       ]
     },
@@ -6324,7 +6844,7 @@
       "name": "Konsta Helenius",
       "team": "BUF",
       "color": "#003087",
-      "gp": 15,
+      "gp": 16,
       "goals": 3,
       "assists": 4,
       "points": 7,
@@ -6493,6 +7013,17 @@
           "cumG": 3,
           "cumA": 4,
           "cumP": 7
+        },
+        {
+          "gameNum": 16,
+          "date": "2026-12-10",
+          "opp": "EDM",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 3,
+          "cumA": 4,
+          "cumP": 7
         }
       ]
     },
@@ -6601,7 +7132,7 @@
       "name": "Aleksanteri Kaskimaki",
       "team": "STL",
       "color": "#002F87",
-      "gp": 20,
+      "gp": 21,
       "goals": 2,
       "assists": 5,
       "points": 7,
@@ -6825,293 +7356,17 @@
           "cumG": 2,
           "cumA": 5,
           "cumP": 7
-        }
-      ]
-    },
-    {
-      "id": 8482775,
-      "name": "Oliver Kapanen",
-      "team": "MTL",
-      "color": "#AF1E2D",
-      "gp": 25,
-      "goals": 4,
-      "assists": 2,
-      "points": 6,
-      "games": [
-        {
-          "gameNum": 1,
-          "date": "2026-10-17",
-          "opp": "BUF",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 2,
-          "date": "2026-10-20",
-          "opp": "SJS",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 3,
-          "date": "2026-10-23",
-          "opp": "CHI",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 4,
-          "date": "2026-10-25",
-          "opp": "WPG",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 5,
-          "date": "2026-10-27",
-          "opp": "STL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 6,
-          "date": "2026-10-29",
-          "opp": "DAL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 7,
-          "date": "2026-10-31",
-          "opp": "PIT",
-          "g": 1,
-          "a": 0,
-          "p": 1,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 8,
-          "date": "2026-11-03",
-          "opp": "WPG",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 9,
-          "date": "2026-11-05",
-          "opp": "UTA",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 10,
-          "date": "2026-11-07",
-          "opp": "TOR",
-          "g": 0,
-          "a": 1,
-          "p": 1,
-          "cumG": 1,
-          "cumA": 1,
-          "cumP": 2
-        },
-        {
-          "gameNum": 11,
-          "date": "2026-11-10",
-          "opp": "MIN",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 1,
-          "cumP": 2
-        },
-        {
-          "gameNum": 12,
-          "date": "2026-11-12",
-          "opp": "BOS",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 1,
-          "cumP": 2
-        },
-        {
-          "gameNum": 13,
-          "date": "2026-11-14",
-          "opp": "COL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 1,
-          "cumP": 2
-        },
-        {
-          "gameNum": 14,
-          "date": "2026-11-16",
-          "opp": "NYR",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 1,
-          "cumP": 2
-        },
-        {
-          "gameNum": 15,
-          "date": "2026-11-18",
-          "opp": "NJD",
-          "g": 0,
-          "a": 1,
-          "p": 1,
-          "cumG": 1,
-          "cumA": 2,
-          "cumP": 3
-        },
-        {
-          "gameNum": 16,
-          "date": "2026-11-19",
-          "opp": "CAR",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 2,
-          "cumP": 3
-        },
-        {
-          "gameNum": 17,
-          "date": "2026-11-21",
-          "opp": "PHI",
-          "g": 1,
-          "a": 0,
-          "p": 1,
-          "cumG": 2,
-          "cumA": 2,
-          "cumP": 4
-        },
-        {
-          "gameNum": 18,
-          "date": "2026-11-23",
-          "opp": "LAK",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 2,
-          "cumA": 2,
-          "cumP": 4
-        },
-        {
-          "gameNum": 19,
-          "date": "2026-11-25",
-          "opp": "COL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 2,
-          "cumA": 2,
-          "cumP": 4
-        },
-        {
-          "gameNum": 20,
-          "date": "2026-11-28",
-          "opp": "VGK",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 2,
-          "cumA": 2,
-          "cumP": 4
         },
         {
           "gameNum": 21,
-          "date": "2026-11-30",
+          "date": "2026-12-10",
           "opp": "UTA",
           "g": 0,
           "a": 0,
           "p": 0,
           "cumG": 2,
-          "cumA": 2,
-          "cumP": 4
-        },
-        {
-          "gameNum": 22,
-          "date": "2026-12-02",
-          "opp": "TBL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 2,
-          "cumA": 2,
-          "cumP": 4
-        },
-        {
-          "gameNum": 23,
-          "date": "2026-12-05",
-          "opp": "FLA",
-          "g": 2,
-          "a": 0,
-          "p": 2,
-          "cumG": 4,
-          "cumA": 2,
-          "cumP": 6
-        },
-        {
-          "gameNum": 24,
-          "date": "2026-12-06",
-          "opp": "OTT",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 4,
-          "cumA": 2,
-          "cumP": 6
-        },
-        {
-          "gameNum": 25,
-          "date": "2026-12-08",
-          "opp": "VGK",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 4,
-          "cumA": 2,
-          "cumP": 6
+          "cumA": 5,
+          "cumP": 7
         }
       ]
     },
@@ -7310,117 +7565,6 @@
           "p": 0,
           "cumG": 3,
           "cumA": 3,
-          "cumP": 6
-        }
-      ]
-    },
-    {
-      "id": 8477493,
-      "name": "Aleksander Barkov",
-      "team": "FLA",
-      "color": "#C8102E",
-      "gp": 9,
-      "goals": 2,
-      "assists": 4,
-      "points": 6,
-      "games": [
-        {
-          "gameNum": 1,
-          "date": "2026-09-29",
-          "opp": "CAR",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 2,
-          "date": "2026-10-01",
-          "opp": "SJS",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 3,
-          "date": "2026-11-25",
-          "opp": "OTT",
-          "g": 1,
-          "a": 0,
-          "p": 1,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 4,
-          "date": "2026-11-27",
-          "opp": "WSH",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 5,
-          "date": "2026-11-28",
-          "opp": "TBL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 6,
-          "date": "2026-12-01",
-          "opp": "NYI",
-          "g": 0,
-          "a": 2,
-          "p": 2,
-          "cumG": 1,
-          "cumA": 2,
-          "cumP": 3
-        },
-        {
-          "gameNum": 7,
-          "date": "2026-12-03",
-          "opp": "TOR",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 2,
-          "cumP": 3
-        },
-        {
-          "gameNum": 8,
-          "date": "2026-12-05",
-          "opp": "MTL",
-          "g": 0,
-          "a": 1,
-          "p": 1,
-          "cumG": 1,
-          "cumA": 3,
-          "cumP": 4
-        },
-        {
-          "gameNum": 9,
-          "date": "2026-12-08",
-          "opp": "BOS",
-          "g": 1,
-          "a": 1,
-          "p": 2,
-          "cumG": 2,
-          "cumA": 4,
           "cumP": 6
         }
       ]
@@ -7632,6 +7776,359 @@
           "cumG": 1,
           "cumA": 5,
           "cumP": 6
+        }
+      ]
+    },
+    {
+      "id": 8484321,
+      "name": "Nikolas Matinpalo",
+      "team": "OTT",
+      "color": "#E31837",
+      "gp": 31,
+      "goals": 1,
+      "assists": 4,
+      "points": 5,
+      "games": [
+        {
+          "gameNum": 1,
+          "date": "2026-10-03",
+          "opp": "TOR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 2,
+          "date": "2026-10-05",
+          "opp": "BOS",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 3,
+          "date": "2026-10-06",
+          "opp": "DET",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 4,
+          "date": "2026-10-08",
+          "opp": "PHI",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 5,
+          "date": "2026-10-10",
+          "opp": "NSH",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 6,
+          "date": "2026-10-12",
+          "opp": "NJD",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 7,
+          "date": "2026-10-17",
+          "opp": "PHI",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 0,
+          "cumP": 0
+        },
+        {
+          "gameNum": 8,
+          "date": "2026-10-21",
+          "opp": "FLA",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 0,
+          "cumA": 1,
+          "cumP": 1
+        },
+        {
+          "gameNum": 9,
+          "date": "2026-10-22",
+          "opp": "SJS",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 0,
+          "cumA": 2,
+          "cumP": 2
+        },
+        {
+          "gameNum": 10,
+          "date": "2026-10-24",
+          "opp": "NYR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 2,
+          "cumP": 2
+        },
+        {
+          "gameNum": 11,
+          "date": "2026-10-27",
+          "opp": "VGK",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 2,
+          "cumP": 2
+        },
+        {
+          "gameNum": 12,
+          "date": "2026-10-29",
+          "opp": "LAK",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 13,
+          "date": "2026-10-31",
+          "opp": "SJS",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 14,
+          "date": "2026-11-01",
+          "opp": "ANA",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 15,
+          "date": "2026-11-04",
+          "opp": "BUF",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 16,
+          "date": "2026-11-07",
+          "opp": "UTA",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 17,
+          "date": "2026-11-10",
+          "opp": "WSH",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 18,
+          "date": "2026-11-12",
+          "opp": "COL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 19,
+          "date": "2026-11-17",
+          "opp": "WPG",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 20,
+          "date": "2026-11-19",
+          "opp": "PHI",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 21,
+          "date": "2026-11-21",
+          "opp": "LAK",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 22,
+          "date": "2026-11-23",
+          "opp": "CGY",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 23,
+          "date": "2026-11-25",
+          "opp": "FLA",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 24,
+          "date": "2026-11-27",
+          "opp": "TBL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 25,
+          "date": "2026-11-28",
+          "opp": "CAR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 0,
+          "cumA": 3,
+          "cumP": 3
+        },
+        {
+          "gameNum": 26,
+          "date": "2026-11-30",
+          "opp": "NSH",
+          "g": 1,
+          "a": 0,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 3,
+          "cumP": 4
+        },
+        {
+          "gameNum": 27,
+          "date": "2026-12-03",
+          "opp": "NJD",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 3,
+          "cumP": 4
+        },
+        {
+          "gameNum": 28,
+          "date": "2026-12-05",
+          "opp": "TBL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 3,
+          "cumP": 4
+        },
+        {
+          "gameNum": 29,
+          "date": "2026-12-06",
+          "opp": "MTL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 3,
+          "cumP": 4
+        },
+        {
+          "gameNum": 30,
+          "date": "2026-12-08",
+          "opp": "ANA",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 3,
+          "cumP": 4
+        },
+        {
+          "gameNum": 31,
+          "date": "2026-12-10",
+          "opp": "VGK",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 4,
+          "cumP": 5
         }
       ]
     },
@@ -8012,348 +8509,6 @@
       ]
     },
     {
-      "id": 8484321,
-      "name": "Nikolas Matinpalo",
-      "team": "OTT",
-      "color": "#E31837",
-      "gp": 30,
-      "goals": 1,
-      "assists": 3,
-      "points": 4,
-      "games": [
-        {
-          "gameNum": 1,
-          "date": "2026-10-03",
-          "opp": "TOR",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 2,
-          "date": "2026-10-05",
-          "opp": "BOS",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 3,
-          "date": "2026-10-06",
-          "opp": "DET",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 4,
-          "date": "2026-10-08",
-          "opp": "PHI",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 5,
-          "date": "2026-10-10",
-          "opp": "NSH",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 6,
-          "date": "2026-10-12",
-          "opp": "NJD",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 7,
-          "date": "2026-10-17",
-          "opp": "PHI",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 0,
-          "cumP": 0
-        },
-        {
-          "gameNum": 8,
-          "date": "2026-10-21",
-          "opp": "FLA",
-          "g": 0,
-          "a": 1,
-          "p": 1,
-          "cumG": 0,
-          "cumA": 1,
-          "cumP": 1
-        },
-        {
-          "gameNum": 9,
-          "date": "2026-10-22",
-          "opp": "SJS",
-          "g": 0,
-          "a": 1,
-          "p": 1,
-          "cumG": 0,
-          "cumA": 2,
-          "cumP": 2
-        },
-        {
-          "gameNum": 10,
-          "date": "2026-10-24",
-          "opp": "NYR",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 2,
-          "cumP": 2
-        },
-        {
-          "gameNum": 11,
-          "date": "2026-10-27",
-          "opp": "VGK",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 2,
-          "cumP": 2
-        },
-        {
-          "gameNum": 12,
-          "date": "2026-10-29",
-          "opp": "LAK",
-          "g": 0,
-          "a": 1,
-          "p": 1,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 13,
-          "date": "2026-10-31",
-          "opp": "SJS",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 14,
-          "date": "2026-11-01",
-          "opp": "ANA",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 15,
-          "date": "2026-11-04",
-          "opp": "BUF",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 16,
-          "date": "2026-11-07",
-          "opp": "UTA",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 17,
-          "date": "2026-11-10",
-          "opp": "WSH",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 18,
-          "date": "2026-11-12",
-          "opp": "COL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 19,
-          "date": "2026-11-17",
-          "opp": "WPG",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 20,
-          "date": "2026-11-19",
-          "opp": "PHI",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 21,
-          "date": "2026-11-21",
-          "opp": "LAK",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 22,
-          "date": "2026-11-23",
-          "opp": "CGY",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 23,
-          "date": "2026-11-25",
-          "opp": "FLA",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 24,
-          "date": "2026-11-27",
-          "opp": "TBL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 25,
-          "date": "2026-11-28",
-          "opp": "CAR",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 0,
-          "cumA": 3,
-          "cumP": 3
-        },
-        {
-          "gameNum": 26,
-          "date": "2026-11-30",
-          "opp": "NSH",
-          "g": 1,
-          "a": 0,
-          "p": 1,
-          "cumG": 1,
-          "cumA": 3,
-          "cumP": 4
-        },
-        {
-          "gameNum": 27,
-          "date": "2026-12-03",
-          "opp": "NJD",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 3,
-          "cumP": 4
-        },
-        {
-          "gameNum": 28,
-          "date": "2026-12-05",
-          "opp": "TBL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 3,
-          "cumP": 4
-        },
-        {
-          "gameNum": 29,
-          "date": "2026-12-06",
-          "opp": "MTL",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 3,
-          "cumP": 4
-        },
-        {
-          "gameNum": 30,
-          "date": "2026-12-08",
-          "opp": "ANA",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 3,
-          "cumP": 4
-        }
-      ]
-    },
-    {
       "id": 8476902,
       "name": "Esa Lindell",
       "team": "DAL",
@@ -8641,6 +8796,106 @@
       ]
     },
     {
+      "id": 8482451,
+      "name": "Mikael Pyyhtia",
+      "team": "CBJ",
+      "color": "#002654",
+      "gp": 8,
+      "goals": 1,
+      "assists": 1,
+      "points": 2,
+      "games": [
+        {
+          "gameNum": 1,
+          "date": "2026-11-23",
+          "opp": "NJD",
+          "g": 1,
+          "a": 0,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 2,
+          "date": "2026-11-25",
+          "opp": "NJD",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 3,
+          "date": "2026-11-27",
+          "opp": "DET",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 4,
+          "date": "2026-11-30",
+          "opp": "PIT",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 5,
+          "date": "2026-12-03",
+          "opp": "CAR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 6,
+          "date": "2026-12-05",
+          "opp": "NSH",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 7,
+          "date": "2026-12-07",
+          "opp": "TBL",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 8,
+          "date": "2026-12-10",
+          "opp": "MIN",
+          "g": 0,
+          "a": 1,
+          "p": 1,
+          "cumG": 1,
+          "cumA": 1,
+          "cumP": 2
+        }
+      ]
+    },
+    {
       "id": 8482866,
       "name": "Ville Ottavainen",
       "team": "SEA",
@@ -8789,7 +9044,7 @@
       "name": "Viljami Marjala",
       "team": "EDM",
       "color": "#FF4C00",
-      "gp": 2,
+      "gp": 3,
       "goals": 1,
       "assists": 0,
       "points": 1,
@@ -8815,89 +9070,11 @@
           "cumG": 1,
           "cumA": 0,
           "cumP": 1
-        }
-      ]
-    },
-    {
-      "id": 8482451,
-      "name": "Mikael Pyyhtia",
-      "team": "CBJ",
-      "color": "#002654",
-      "gp": 7,
-      "goals": 1,
-      "assists": 0,
-      "points": 1,
-      "games": [
-        {
-          "gameNum": 1,
-          "date": "2026-11-23",
-          "opp": "NJD",
-          "g": 1,
-          "a": 0,
-          "p": 1,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 2,
-          "date": "2026-11-25",
-          "opp": "NJD",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
         },
         {
           "gameNum": 3,
-          "date": "2026-11-27",
-          "opp": "DET",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 4,
-          "date": "2026-11-30",
-          "opp": "PIT",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 5,
-          "date": "2026-12-03",
-          "opp": "CAR",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 6,
-          "date": "2026-12-05",
-          "opp": "NSH",
-          "g": 0,
-          "a": 0,
-          "p": 0,
-          "cumG": 1,
-          "cumA": 0,
-          "cumP": 1
-        },
-        {
-          "gameNum": 7,
-          "date": "2026-12-07",
-          "opp": "TBL",
+          "date": "2026-12-10",
+          "opp": "BUF",
           "g": 0,
           "a": 0,
           "p": 0,
