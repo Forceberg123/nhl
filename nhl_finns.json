@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T23:15:16Z",
+  "updatedAt": "2026-12-12T12:35:43Z",
   "season": "20262027",
   "dates": [
     "2026-09-29",
@@ -72,7 +72,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
   "players": [
     {
@@ -80,10 +81,10 @@
       "name": "Sebastian Aho",
       "team": "CAR",
       "color": "#CE1126",
-      "gp": 30,
-      "goals": 16,
-      "assists": 25,
-      "points": 41,
+      "gp": 31,
+      "goals": 17,
+      "assists": 26,
+      "points": 43,
       "games": [
         {
           "gameNum": 1,
@@ -414,6 +415,17 @@
           "cumG": 16,
           "cumA": 25,
           "cumP": 41
+        },
+        {
+          "gameNum": 31,
+          "date": "2026-12-11",
+          "opp": "NYI",
+          "g": 1,
+          "a": 1,
+          "p": 2,
+          "cumG": 17,
+          "cumA": 26,
+          "cumP": 43
         }
       ]
     },
@@ -3191,7 +3203,7 @@
       "name": "Matias Maccelli",
       "team": "NYI",
       "color": "#00539B",
-      "gp": 22,
+      "gp": 23,
       "goals": 3,
       "assists": 11,
       "points": 14,
@@ -3437,6 +3449,17 @@
           "cumG": 3,
           "cumA": 11,
           "cumP": 14
+        },
+        {
+          "gameNum": 23,
+          "date": "2026-12-11",
+          "opp": "CAR",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 3,
+          "cumA": 11,
+          "cumP": 14
         }
       ]
     },
@@ -3445,7 +3468,7 @@
       "name": "Jesperi Kotkaniemi",
       "team": "CAR",
       "color": "#CE1126",
-      "gp": 24,
+      "gp": 25,
       "goals": 5,
       "assists": 7,
       "points": 12,
@@ -3713,6 +3736,17 @@
           "cumG": 5,
           "cumA": 7,
           "cumP": 12
+        },
+        {
+          "gameNum": 25,
+          "date": "2026-12-11",
+          "opp": "NYI",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 5,
+          "cumA": 7,
+          "cumP": 12
         }
       ]
     },
@@ -3721,7 +3755,7 @@
       "name": "Erik Haula",
       "team": "LAK",
       "color": "#A2AAAD",
-      "gp": 28,
+      "gp": 29,
       "goals": 5,
       "assists": 7,
       "points": 12,
@@ -4026,6 +4060,17 @@
         {
           "gameNum": 28,
           "date": "2026-12-09",
+          "opp": "SJS",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 5,
+          "cumA": 7,
+          "cumP": 12
+        },
+        {
+          "gameNum": 29,
+          "date": "2026-12-11",
           "opp": "SJS",
           "g": 0,
           "a": 0,
@@ -4714,7 +4759,7 @@
       "name": "Joel Armia",
       "team": "LAK",
       "color": "#A2AAAD",
-      "gp": 28,
+      "gp": 29,
       "goals": 4,
       "assists": 7,
       "points": 11,
@@ -5019,6 +5064,17 @@
         {
           "gameNum": 28,
           "date": "2026-12-09",
+          "opp": "SJS",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 4,
+          "cumA": 7,
+          "cumP": 11
+        },
+        {
+          "gameNum": 29,
+          "date": "2026-12-11",
           "opp": "SJS",
           "g": 0,
           "a": 0,
@@ -7375,7 +7431,7 @@
       "name": "Rasmus Ristolainen",
       "team": "PHI",
       "color": "#F74902",
-      "gp": 17,
+      "gp": 18,
       "goals": 3,
       "assists": 3,
       "points": 6,
@@ -7560,6 +7616,17 @@
           "gameNum": 17,
           "date": "2026-12-08",
           "opp": "WPG",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 3,
+          "cumA": 3,
+          "cumP": 6
+        },
+        {
+          "gameNum": 18,
+          "date": "2026-12-11",
+          "opp": "CGY",
           "g": 0,
           "a": 0,
           "p": 0,
@@ -9178,7 +9245,7 @@
       "name": "Samuel Helenius",
       "team": "LAK",
       "color": "#A2AAAD",
-      "gp": 13,
+      "gp": 14,
       "goals": 1,
       "assists": 0,
       "points": 1,
@@ -9319,6 +9386,17 @@
           "gameNum": 13,
           "date": "2026-11-21",
           "opp": "OTT",
+          "g": 0,
+          "a": 0,
+          "p": 0,
+          "cumG": 1,
+          "cumA": 0,
+          "cumP": 1
+        },
+        {
+          "gameNum": 14,
+          "date": "2026-12-11",
+          "opp": "SJS",
           "g": 0,
           "a": 0,
           "p": 0,
