@@ -3,7 +3,7 @@ name: Päivitä NHL-tilastot
 on:
   schedule:
     # Klo 06:17 UTC = klo 08:17 Suomen talviaikaa (EET)
-    - cron: '17 6 * * *'
+   - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:
